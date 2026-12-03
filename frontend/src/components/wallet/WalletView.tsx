@@ -40,9 +40,9 @@ function formatTime(epoch: number): string {
 
 function toneFor(value: number): string {
   return value > 0
-    ? "text-provenance-input-text"
+    ? "text-on-positive-container"
     : value < 0
-      ? "text-error"
+      ? "text-negative"
       : "text-on-surface-variant";
 }
 
@@ -59,9 +59,9 @@ function SideBadge({ side }: { side: Position["side"] }) {
 
 function EmptyState({ icon, text }: { icon: string; text: string }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-container-low px-4 py-8 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-section px-4 py-8 text-center">
       <Icon name={icon} className="text-[26px] text-on-surface-variant" />
-      <p className="font-body-sm text-body-sm text-on-surface-variant">{text}</p>
+      <p className="font-body text-body-sm text-on-surface-variant">{text}</p>
     </div>
   );
 }
@@ -74,17 +74,17 @@ function TransactionRow({ tx }: { tx: WalletTransaction }) {
         <span
           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
             deposit
-              ? "bg-provenance-input-bg text-provenance-input-text"
-              : "bg-surface-container-low text-on-surface-variant"
+              ? "bg-provenance-input-bg text-on-positive-container"
+              : "bg-surface-section text-on-surface-variant"
           }`}
         >
           <Icon name={deposit ? "add" : "remove"} className="text-[18px]" />
         </span>
         <div className="flex flex-col gap-1">
-          <span className="font-title-md text-title-md text-on-surface">
+          <span className="font-title text-title-md text-on-surface">
             {deposit ? "Deposit" : "Withdrawal"}
           </span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             {formatTime(tx.created_at)}
             {tx.note ? ` · ${tx.note}` : ""}
           </span>
@@ -92,14 +92,14 @@ function TransactionRow({ tx }: { tx: WalletTransaction }) {
       </div>
       <div className="text-right">
         <div
-          className={`font-title-md text-title-md tabular-nums ${
-            deposit ? "text-provenance-input-text" : "text-on-surface"
+          className={`font-title text-title-md tabular-nums ${
+            deposit ? "text-on-positive-container" : "text-on-surface"
           }`}
         >
           {deposit ? "+" : "−"}
           {money(tx.amount)}
         </div>
-        <div className="font-body-sm text-body-sm text-on-surface-variant">
+        <div className="font-body text-body-sm text-on-surface-variant">
           Balance {money(tx.balance_after)}
         </div>
       </div>
@@ -119,19 +119,19 @@ function PositionRow({
   const pnl = position.unrealized_pnl;
   const [confirming, setConfirming] = useState(false);
   return (
-    <li className="flex flex-col gap-4 rounded-xl bg-surface-container-low p-4 first:mt-0 last:mb-0">
+    <li className="flex flex-col gap-4 rounded-xl bg-surface-section p-4 first:mt-0 last:mb-0">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-title-md text-title-md text-on-surface">
+            <span className="font-title text-title-md text-on-surface">
               {position.ticker}
             </span>
             <SideBadge side={position.side} />
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               {position.leverage.toFixed(2)}x
             </span>
           </div>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Entry {money(position.entry_price)} · Current{" "}
             {position.current_price === null
               ? "—"
@@ -155,18 +155,18 @@ function PositionRow({
         <div
           role="group"
           aria-label={`Confirm closing ${position.ticker}`}
-          className="flex flex-col gap-3 rounded-xl border border-surface-container-high bg-white p-4"
+          className="flex flex-col gap-3 rounded-xl border border-outline bg-surface p-4"
         >
           <div className="flex flex-col gap-1">
-            <span className="font-title-md text-title-md text-on-surface">
+            <span className="font-title text-title-md text-on-surface">
               Close {position.ticker} {position.side} position?
             </span>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               The close uses the latest Yahoo Finance daily bar fetched when
               confirmed; it is not a real-time quote.
             </span>
             {pnl !== null && (
-              <span className={`font-body-sm text-body-sm ${toneFor(pnl)}`}>
+              <span className={`font-body text-body-sm ${toneFor(pnl)}`}>
                 Estimated P/L from the currently saved daily close:{" "}
                 {money(pnl, true)}
               </span>
@@ -197,42 +197,42 @@ function PositionRow({
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Quantity
           </span>
-          <span className="font-title-md text-title-md tabular-nums text-on-surface">
+          <span className="font-title text-title-md tabular-nums text-on-surface">
             {position.quantity.toFixed(4)}
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Margin
           </span>
-          <span className="font-title-md text-title-md tabular-nums text-on-surface">
+          <span className="font-title text-title-md tabular-nums text-on-surface">
             {money(position.amount_deducted)}
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Notional
           </span>
-          <span className="font-title-md text-title-md tabular-nums text-on-surface">
+          <span className="font-title text-title-md tabular-nums text-on-surface">
             {money(position.notional)}
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Unrealized P/L
           </span>
           <span
-            className={`font-title-md text-title-md tabular-nums ${
+            className={`font-title text-title-md tabular-nums ${
               pnl === null ? "text-on-surface-variant" : toneFor(pnl)
             }`}
           >
             {pnl === null ? "No price" : money(pnl, true)}
           </span>
           {position.unrealized_pnl_pct !== null && (
-            <span className={`font-body-sm text-body-sm ${toneFor(pnl ?? 0)}`}>
+            <span className={`font-body text-body-sm ${toneFor(pnl ?? 0)}`}>
               {percent(position.unrealized_pnl_pct)}
             </span>
           )}
@@ -247,26 +247,26 @@ function TradeRow({ trade }: { trade: Trade }) {
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-title-md text-title-md text-on-surface">
+          <span className="font-title text-title-md text-on-surface">
             {trade.ticker}
           </span>
           <SideBadge side={trade.side} />
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             {trade.leverage.toFixed(2)}x
           </span>
         </div>
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           {money(trade.entry_price)} → {money(trade.exit_price)} ·{" "}
           {formatTime(trade.closed_at)}
         </span>
       </div>
       <div className="text-right">
         <div
-          className={`font-title-md text-title-md tabular-nums ${toneFor(trade.pnl)}`}
+          className={`font-title text-title-md tabular-nums ${toneFor(trade.pnl)}`}
         >
           {money(trade.pnl, true)}
         </div>
-        <div className={`font-body-sm text-body-sm ${toneFor(trade.pnl)}`}>
+        <div className={`font-body text-body-sm ${toneFor(trade.pnl)}`}>
           {percent(trade.pnl_pct)}
         </div>
       </div>
@@ -599,7 +599,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
           <SectionLabel>Simulated portfolio</SectionLabel>
           <ProvenanceBadge provenance="example" label="Simulated" />
         </div>
-        <h1 className="max-w-3xl font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-headline-lg">
+        <h1 className="max-w-3xl font-display text-display-lg-mobile text-on-surface sm:text-display-lg">
           Paper Trading
         </h1>
         <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
@@ -633,7 +633,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
       )}
 
       {error && (
-        <p role="alert" className="font-body-md text-body-md text-error">
+        <p role="alert" className="font-body text-body-md text-negative">
           {error}
         </p>
       )}
@@ -647,7 +647,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                 {wallet ? money(wallet.balance) : "—"}
               </span>
               <span
-                className={`font-body-md text-body-md tabular-nums ${toneFor(wallet?.change ?? 0)}`}
+                className={`font-body text-body-md tabular-nums ${toneFor(wallet?.change ?? 0)}`}
               >
                 {wallet ? money(wallet.change, true) : "—"}{" "}
                 {wallet ? `(${percent(wallet.change_pct)})` : ""} from{" "}
@@ -656,37 +656,37 @@ export function WalletView({ initial }: { initial: WalletData }) {
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-right sm:grid-cols-4">
               <div className="flex flex-col gap-1">
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Open
                 </span>
-                <span className="font-title-md text-title-md tabular-nums text-on-surface">
+                <span className="font-title text-title-md tabular-nums text-on-surface">
                   {summary?.open_position_count ?? "—"}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Invested margin
                 </span>
-                <span className="font-title-md text-title-md tabular-nums text-on-surface">
+                <span className="font-title text-title-md tabular-nums text-on-surface">
                   {summary ? money(openMargin) : "—"}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Realized P/L
                 </span>
                 <span
-                  className={`font-title-md text-title-md tabular-nums ${realizedPnl === null ? "text-on-surface-variant" : toneFor(realizedPnl)}`}
+                  className={`font-title text-title-md tabular-nums ${realizedPnl === null ? "text-on-surface-variant" : toneFor(realizedPnl)}`}
                 >
                   {realizedPnl === null ? "—" : money(realizedPnl, true)}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Unrealized P/L
                 </span>
                 <span
-                  className={`font-title-md text-title-md tabular-nums ${unrealizedPnl === null ? "text-on-surface-variant" : toneFor(unrealizedPnl)}`}
+                  className={`font-title text-title-md tabular-nums ${unrealizedPnl === null ? "text-on-surface-variant" : toneFor(unrealizedPnl)}`}
                 >
                   {unrealizedPnl === null ? "—" : money(unrealizedPnl, true)}
                 </span>
@@ -697,41 +697,41 @@ export function WalletView({ initial }: { initial: WalletData }) {
           <div
             role="group"
             aria-label="Closed-trade performance"
-            className="grid grid-cols-2 gap-4 border-t border-surface-container-high pt-5 sm:grid-cols-4"
+            className="grid grid-cols-2 gap-4 border-t border-outline pt-5 sm:grid-cols-4"
           >
             <div className="flex flex-col gap-1">
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 Closed trades
               </span>
-              <span className="font-title-md text-title-md tabular-nums text-on-surface">
+              <span className="font-title text-title-md tabular-nums text-on-surface">
                 {summary?.closed_trade_count ?? "—"}
               </span>
               {summary && (
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   {summary.win_count} wins · {summary.loss_count} losses ·{" "}
                   {summary.breakeven_count} even
                 </span>
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 Win rate
               </span>
-              <span className="font-title-md text-title-md tabular-nums text-on-surface">
+              <span className="font-title text-title-md tabular-nums text-on-surface">
                 {summary?.win_rate_pct === null || !summary
                   ? "—"
                   : `${summary.win_rate_pct.toFixed(2)}%`}
               </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 Wins ÷ all closed trades
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 Average closed P/L
               </span>
               <span
-                className={`font-title-md text-title-md tabular-nums ${summary?.average_pnl === null || !summary ? "text-on-surface-variant" : toneFor(summary.average_pnl)}`}
+                className={`font-title text-title-md tabular-nums ${summary?.average_pnl === null || !summary ? "text-on-surface-variant" : toneFor(summary.average_pnl)}`}
               >
                 {summary?.average_pnl === null || !summary
                   ? "—"
@@ -739,10 +739,10 @@ export function WalletView({ initial }: { initial: WalletData }) {
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 Best / worst
               </span>
-              <span className="font-title-md text-title-md tabular-nums text-on-surface">
+              <span className="font-title text-title-md tabular-nums text-on-surface">
                 {summary?.best_trade_pnl === null ||
                 summary?.worst_trade_pnl === null ||
                 !summary
@@ -752,23 +752,23 @@ export function WalletView({ initial }: { initial: WalletData }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-surface-container-high pt-5">
+          <div className="flex flex-col gap-3 border-t border-outline pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <SectionLabel>Balance change over time</SectionLabel>
               {summary && summary.unpriced_position_count > 0 ? (
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Unrealized P/L unavailable for{" "}
                   {summary.unpriced_position_count} unpriced{" "}
                   {summary.unpriced_position_count === 1 ? "position" : "positions"}
                 </span>
               ) : (
-                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                <span className="font-body text-body-sm text-on-surface-variant">
                   Unrealized P/L{" "}
                   {unrealizedPnl === null ? "—" : money(unrealizedPnl, true)}
                 </span>
               )}
             </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant">
               Percentage change from your initial {money(startingBalance)}.
               Open-position P/L uses the latest saved Yahoo Finance daily bar,
               not a live quote.
@@ -787,7 +787,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                   height={180}
                   ariaLabel="Percentage change in simulated wallet balance over time"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 font-body-sm text-body-sm text-on-surface-variant">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant">
                   <span>
                     Earliest {percent(percentageChanges[0])}
                   </span>
@@ -815,7 +815,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
           <div
             role="tablist"
             aria-label="Wallet action"
-            className="inline-flex rounded-full bg-surface-container-low p-1"
+            className="inline-flex rounded-full bg-surface-section p-1"
           >
             {(["deposit", "withdraw"] as const).map((option) => (
               <button
@@ -827,9 +827,9 @@ export function WalletView({ initial }: { initial: WalletData }) {
                   setMode(option);
                   setError("");
                 }}
-                className={`flex-1 rounded-full px-4 py-2 font-body-sm text-body-sm font-medium capitalize transition-colors ${
+                className={`flex-1 rounded-full px-4 py-2 font-body text-body-sm font-medium capitalize transition-colors ${
                   mode === option
-                    ? "bg-white text-on-surface shadow-sm"
+                    ? "bg-surface text-on-surface shadow-sm"
                     : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
@@ -863,7 +863,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
               {busy ? "Updating…" : mode === "deposit" ? "Deposit" : "Withdraw"}
             </Button>
           </form>
-          <p className="font-body-sm text-body-sm text-on-surface-variant">
+          <p className="font-body text-body-sm text-on-surface-variant">
             Available cash:{" "}
             <span className="tabular-nums text-on-surface">
               {wallet ? money(wallet.balance) : "—"}
@@ -891,7 +891,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
               />
             </Field>
             <div className="flex flex-col gap-2">
-              <span className="font-body-sm text-body-sm font-medium text-on-surface-variant">
+              <span className="font-body text-body-sm font-medium text-on-surface-variant">
                 Side
               </span>
               <div className="flex gap-2">
@@ -901,10 +901,10 @@ export function WalletView({ initial }: { initial: WalletData }) {
                     type="button"
                     aria-pressed={side === option}
                     onClick={() => setSide(option)}
-                    className={`flex-1 rounded-xl border px-4 py-3 font-body-sm text-body-sm font-medium capitalize transition-colors ${
+                    className={`flex-1 rounded-xl border px-4 py-3 font-body text-body-sm font-medium capitalize transition-colors ${
                       side === option
-                        ? "border-tertiary-accent bg-primary-fixed text-on-primary-fixed"
-                        : "border-surface-container-high text-on-surface hover:bg-surface-container-low"
+                        ? "border-tertiary-accent bg-primary-fixed text-on-primary-container"
+                        : "border-outline text-on-surface hover:bg-surface-section"
                     }`}
                   >
                     {option}
@@ -938,7 +938,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                 />
               </Field>
             </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-on-surface-variant">
               Notional = margin × leverage. A large leveraged loss can make the
               balance negative.
             </p>
@@ -965,7 +965,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                     event.target.value as "newest" | "ticker" | "profit",
                   )
                 }
-                className="w-full rounded-lg border border-surface-container-high bg-white px-3 py-2 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+                className="w-full rounded-lg border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <option value="newest">Newest first</option>
                 <option value="ticker">Ticker A–Z</option>
@@ -1003,7 +1003,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
           />
           <form
             onSubmit={applyTradeFilters}
-            className="flex flex-col gap-3 rounded-xl bg-surface-container-low p-4"
+            className="flex flex-col gap-3 rounded-xl bg-surface-section p-4"
           >
             <Field label="Search ticker" htmlFor="trade-search">
               <TextInput
@@ -1023,7 +1023,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                   onChange={(event) =>
                     setTradeSide(event.target.value as typeof tradeSide)
                   }
-                  className="w-full rounded-lg border border-surface-container-high bg-white px-3 py-2 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+                  className="w-full rounded-lg border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <option value="all">All sides</option>
                   <option value="long">Long</option>
@@ -1037,7 +1037,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                   onChange={(event) =>
                     setTradeOutcome(event.target.value as typeof tradeOutcome)
                   }
-                  className="w-full rounded-lg border border-surface-container-high bg-white px-3 py-2 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+                  className="w-full rounded-lg border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <option value="all">All results</option>
                   <option value="win">Wins</option>
@@ -1073,13 +1073,13 @@ export function WalletView({ initial }: { initial: WalletData }) {
           </form>
           <p
             aria-live="polite"
-            className="font-body-sm text-body-sm text-on-surface-variant"
+            className="font-body text-body-sm text-on-surface-variant"
           >
             Showing {tradeRows.length} of {tradeTotal} matching{" "}
             {tradeTotal === 1 ? "trade" : "trades"}.
           </p>
           {tradeError && (
-            <p role="alert" className="font-body-sm text-body-sm text-error">
+            <p role="alert" className="font-body text-body-sm text-negative">
               {tradeError}
             </p>
           )}
@@ -1123,7 +1123,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
           />
           <form
             onSubmit={applyTransactionFilters}
-            className="flex flex-col gap-3 rounded-xl bg-surface-container-low p-4"
+            className="flex flex-col gap-3 rounded-xl bg-surface-section p-4"
           >
             <Field label="Search note or type" htmlFor="transaction-search">
               <TextInput
@@ -1144,7 +1144,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
                     event.target.value as typeof transactionKind,
                   )
                 }
-                className="w-full rounded-lg border border-surface-container-high bg-white px-3 py-2 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+                className="w-full rounded-lg border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <option value="all">Deposits and withdrawals</option>
                 <option value="deposit">Deposits only</option>
@@ -1177,13 +1177,13 @@ export function WalletView({ initial }: { initial: WalletData }) {
           </form>
           <p
             aria-live="polite"
-            className="font-body-sm text-body-sm text-on-surface-variant"
+            className="font-body text-body-sm text-on-surface-variant"
           >
             Showing {transactionRows.length} of {transactionTotal} matching{" "}
             {transactionTotal === 1 ? "entry" : "entries"}.
           </p>
           {transactionError && (
-            <p role="alert" className="font-body-sm text-body-sm text-error">
+            <p role="alert" className="font-body text-body-sm text-negative">
               {transactionError}
             </p>
           )}
@@ -1220,7 +1220,7 @@ export function WalletView({ initial }: { initial: WalletData }) {
         </Card>
       </div>
 
-      <p className="max-w-3xl font-body-sm text-body-sm text-on-surface-variant">
+      <p className="max-w-3xl font-body text-body-sm text-on-surface-variant">
         Simulated trading only. This is not investment advice, not a real
         brokerage account, and no orders or money are moved.
       </p>

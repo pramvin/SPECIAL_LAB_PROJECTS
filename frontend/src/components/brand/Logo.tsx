@@ -1,12 +1,11 @@
-/**
- * PlanWise AI mark. SVG traced from images/planwise_ai_mark/code.html
- * so the brand renders crisply without an external asset request.
- */
-export function LogoMark({ size = 40 }: { size?: number }) {
+import { Icon } from "@/components/ui/Icon";
+
+/** PlanWise AI mark: black square, blue dashed circle, white trend line. */
+export function LogoMark({ size = 32 }: { size?: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 48 48"
+      viewBox="0 0 20 20"
       width={size}
       height={size}
       fill="none"
@@ -14,39 +13,37 @@ export function LogoMark({ size = 40 }: { size?: number }) {
       aria-label="PlanWise AI"
       className="shrink-0"
     >
-      <rect width="48" height="48" rx="14" fill="#1d1d1f" />
+      <rect width="20" height="20" rx="5" fill="#1d1d1f" />
       <circle
-        cx="24"
-        cy="24"
-        r="14"
-        stroke="#2997ff"
-        strokeWidth="2.5"
-        strokeDasharray="4 3"
+        cx="10"
+        cy="10"
+        r="7.5"
+        stroke="#0071e3"
+        strokeWidth="1.5"
+        strokeDasharray="2.5 2.5"
       />
       <path
-        d="M18 27L23 20L27 25L31 18"
+        d="M5 12.5L8.5 9L11.2 11.2L15 6.8"
         stroke="#ffffff"
-        strokeWidth="2.5"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="31" cy="18" r="2" fill="#2997ff" />
-      <circle cx="24" cy="24" r="3" fill="#ffffff" />
     </svg>
   );
 }
 
 export function LogoWordmark({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
-      <LogoMark size={36} />
+    <div className="flex items-center gap-2.5">
+      <LogoMark size={32} />
       <div className="flex min-w-0 flex-col">
-        <span className="font-headline-sm text-[20px] font-semibold leading-tight tracking-tight text-on-surface">
+        <span className="font-headline text-title-md tracking-tight text-on-surface">
           PlanWise AI
         </span>
         {!compact && (
-          <span className="truncate font-body-sm text-body-sm text-on-surface-variant">
-            Financial planning prototype
+          <span className="truncate font-body text-body-sm text-on-surface-variant">
+            Consumer finance prototype
           </span>
         )}
       </div>
@@ -56,7 +53,7 @@ export function LogoWordmark({ compact = false }: { compact?: boolean }) {
 
 export function MaskedAvatar({
   name,
-  size = 36,
+  size = 32,
 }: {
   name: string;
   size?: number;
@@ -69,10 +66,27 @@ export function MaskedAvatar({
   return (
     <span
       aria-hidden
-      className="flex shrink-0 items-center justify-center rounded-full bg-surface-container-high font-title-md text-title-md font-semibold text-on-surface"
+      className="flex shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-sm text-on-primary-container"
       style={{ width: size, height: size }}
     >
       {initials}
+    </span>
+  );
+}
+
+export function IconLabel({
+  icon,
+  children,
+  className = "",
+}: {
+  icon: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 ${className}`}>
+      <Icon name={icon} className="text-body-sm" />
+      <span>{children}</span>
     </span>
   );
 }

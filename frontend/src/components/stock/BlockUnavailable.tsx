@@ -7,7 +7,7 @@ export function BlockUnavailable({
   reason: string | null;
 }) {
   return (
-    <div className="rounded-[16px] bg-surface-container-low px-4 py-3 font-body-sm text-body-sm text-on-surface-variant">
+    <div className="rounded-lg bg-surface-section px-4 py-3 font-body text-body-sm text-on-surface-variant">
       <span className="font-medium text-on-surface">
         {status === "skipped" ? "Skipped." : "Not available right now."}
       </span>{" "}

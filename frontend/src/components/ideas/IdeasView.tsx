@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { NoticeBanner } from "@/components/ui/NoticeBanner";
 import { ProvenanceBadge } from "@/components/ui/ProvenanceBadge";
 import { TradeRow, WatchButton } from "./CardActions";
 import { LatestNews } from "./LatestNews";
@@ -59,8 +58,8 @@ function Level({
   note?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1 rounded-[16px] bg-surface-container-low px-4 py-3">
-      <span className="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+    <div className="flex flex-col gap-1 rounded-lg bg-surface-section px-4 py-3">
+      <span className="flex items-center gap-1 font-body text-body-sm text-on-surface-variant">
         {label}
         {hint && (
           <span title={hint} aria-label={hint} className="inline-flex">
@@ -68,7 +67,7 @@ function Level({
           </span>
         )}
       </span>
-      <span className="font-metric-md text-metric-md tabular-nums text-on-surface">
+      <span className="font-title text-title-md tabular-nums text-on-surface">
         {value}
       </span>
       {note && (
@@ -100,15 +99,15 @@ function IdeaCard({
     <Card as="article" className="flex flex-col gap-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-4">
-          <span className="pt-1 font-body-sm text-body-sm font-medium tabular-nums text-on-surface-variant">
-            {String(rank).padStart(2, "0")}
+          <span className="rounded-full bg-surface-section px-2.5 py-1 font-mono text-mono-xs tabular-nums text-on-surface-variant">
+            #{rank}
           </span>
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-headline-md text-[32px] font-semibold leading-tight tracking-[-0.02em] text-on-surface">
+              <h2 className="font-headline text-headline-sm text-on-surface">
                 <Link
                   href={`/stock/${r.ticker}?h=${horizon}`}
-                  className="underline-offset-4 hover:text-tertiary-accent hover:underline"
+                  className="underline-offset-4 hover:text-primary hover:underline"
                 >
                   {r.ticker}
                 </Link>
@@ -120,13 +119,13 @@ function IdeaCard({
               )}
               {r.matches_interest && <Badge tone="info">Your sector</Badge>}
             </div>
-            <p className="font-body-md text-body-md text-on-surface-variant">
+            <p className="font-body text-body-md text-on-surface-variant">
               {r.name} · {SECTOR_LABEL[r.sector] ?? r.sector}
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 md:flex-col md:items-end">
-          <span className="font-metric-md text-metric-md tabular-nums text-on-surface">
+          <span className="font-title text-title-md tabular-nums text-on-surface">
             Score {r.score}
           </span>
           <div className="flex flex-wrap items-center gap-2 md:justify-end">
@@ -146,7 +145,7 @@ function IdeaCard({
         <Level label="Entry" value={usd(r.entry)} />
       </div>
 
-      <div className="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface-variant">
+      <div className="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
         {r.bigmove_p !== null && (
           <p>
             Big-move chance is the chance of moving more than most S&amp;P 500
@@ -163,15 +162,15 @@ function IdeaCard({
       </div>
 
       {headlines.length > 0 && (
-        <div className="flex flex-col gap-2 border-t border-surface-container-high pt-4">
-          <span className="font-body-sm text-body-sm font-medium text-on-surface-variant">
+        <div className="flex flex-col gap-2 border-t border-outline pt-4">
+          <span className="font-body text-body-sm font-medium text-on-surface-variant">
             Latest news
           </span>
           <ul className="flex flex-col gap-2">
             {headlines.map((n) => (
               <li
                 key={n.url || n.title}
-                className="flex flex-wrap items-center gap-2 font-body-sm text-body-sm"
+                className="flex flex-wrap items-center gap-2 font-body text-body-sm"
               >
                 <SentimentBadge sentiment={n.sentiment} />
                 {n.url ? (
@@ -226,98 +225,72 @@ export function IdeasView({
   watchlist: Set<string>;
 }) {
   return (
-    <div className="flex flex-col gap-8 lg:gap-10">
-      <header className="flex flex-col gap-4">
+    <div className="flex flex-col gap-10 lg:gap-12">
+      <header className="flex flex-col gap-6">
         <DataStatusBar status={dataStatus} />
-        <div className="flex flex-col gap-3">
-          <h1 className="max-w-3xl font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-headline-lg">
-            Trade ideas
-          </h1>
-          <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
-            S&amp;P 500 stocks, buy-only, ranked for your holding period and
-            risk profile. Open a ticker for this week&rsquo;s news, chart and
-            social read.
-          </p>
-        </div>
-        <nav
-          aria-label="Holding period"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {HORIZONS.map((h) =>
-            h.value === "1w" ? (
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex max-w-2xl flex-col gap-3">
+            <h1 className="font-display text-display-lg-mobile text-on-surface sm:text-display-lg">
+              Trade ideas
+            </h1>
+            <p className="font-body text-body-lg text-on-surface-variant">
+              S&amp;P 500 stocks, buy-only, ranked for your holding period and
+              risk profile. Open a ticker for the news, chart, and analysis.
+            </p>
+          </div>
+          <nav
+            aria-label="Holding period"
+            className="inline-flex shrink-0 flex-wrap items-center gap-1 rounded-full border border-outline bg-surface-section p-1"
+          >
+            {HORIZONS.map((h) => (
               <Link
                 key={h.value}
-                href="/?h=1w"
+                href={`/?h=${h.value}`}
                 aria-current={h.value === horizon ? "page" : undefined}
-                className={`rounded-full px-5 py-2.5 font-body-sm text-body-sm font-medium transition-colors ${
+                className={`inline-flex min-h-[40px] items-center rounded-full px-4 font-label text-label-md transition-colors ${
                   h.value === horizon
-                    ? "bg-on-surface text-white"
-                    : "bg-surface-container-low text-on-surface hover:bg-surface-container-high"
+                    ? "border border-outline bg-surface text-on-surface"
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 {h.label}
               </Link>
-            ) : (
-              <span
-                key={h.value}
-                aria-disabled="true"
-                title={`${h.label} is coming soon`}
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-surface-container-low px-5 py-2.5 font-body-sm text-body-sm font-medium text-on-surface-variant opacity-60"
-              >
-                {h.label}
-                <span className="rounded-full border border-surface-container-high bg-white px-2 py-0.5 text-[11px] font-semibold">
-                  Coming soon
-                </span>
-              </span>
-            ),
-          )}
-        </nav>
+            ))}
+          </nav>
+        </div>
       </header>
 
-      <LatestNews initial={latestNews} />
-
-      {items?.some((r) => r.is_example) ? (
-        <NoticeBanner icon="info" tone="neutral" title="Example prices and scores">
-          Prices, scores and position sizes below are placeholders until the
-          live data pipeline is connected. Headlines are real (Yahoo Finance), and
-          sentiment labels are model guesses and can be wrong. This is not
-          investment advice.
-        </NoticeBanner>
-      ) : (
-        <NoticeBanner
-          icon="info"
-          tone="neutral"
-          title={`Based on daily closing prices as of ${items?.[0]?.as_of ?? "—"}`}
-        >
-          Entry prices are Yahoo Finance end-of-day closes. The latest price on
-          each card is a delayed Yahoo quote, not real-time. Ideas come from
-          simple price-trend rules and have not been backtested. Headlines are
-          for context only and do not affect the score. Not investment advice.
-        </NoticeBanner>
-      )}
+      <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface-section px-5 py-4">
+        <ProvenanceBadge provenance="example" label="Example Data" />
+        <p className="font-body text-body-sm text-on-surface-variant">
+          Prices, scores, and position sizes are placeholders until the live
+          pipeline is connected. Headlines are real; sentiment labels are model
+          guesses. This is not investment advice.
+        </p>
+      </div>
 
       {items === null && (
-        <p className="font-body-md text-body-md text-error">
+        <p className="font-body text-body-md text-negative">
           Could not load trade ideas. Is the backend running?
         </p>
       )}
       {items?.length === 0 && (
-        <p className="font-body-md text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-on-surface-variant">
           No ideas for this holding period right now.
         </p>
       )}
 
       {items && items.length > 0 && (
-        <section className="flex flex-col gap-5">
+        <section className="flex flex-col gap-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-headline-sm text-headline-sm text-on-surface">
-              Ideas for {HORIZONS.find((h) => h.value === horizon)?.label}
+            <h2 className="font-headline text-headline-md text-on-surface">
+              Top ranked for {HORIZONS.find((h) => h.value === horizon)?.label}
             </h2>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               {items.length} {items.length === 1 ? "idea" : "ideas"}
             </span>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-6">
             {items.map((r, i) => (
               <IdeaCard
                 key={r.ticker}
@@ -332,6 +305,8 @@ export function IdeasView({
           </div>
         </section>
       )}
+
+      <LatestNews initial={latestNews} />
     </div>
   );
 }

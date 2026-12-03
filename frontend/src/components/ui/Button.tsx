@@ -6,18 +6,18 @@ type Size = "sm" | "md";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-primary-container text-on-primary hover:bg-primary-hover active:scale-[0.98]",
+    "bg-primary text-on-primary hover:bg-primary-hover active:scale-[0.98]",
   secondary:
-    "bg-surface-container-low text-on-surface hover:bg-surface-container-high active:scale-[0.98]",
+    "bg-surface-section text-on-surface hover:bg-outline/40 active:scale-[0.98]",
   ghost:
-    "bg-transparent text-tertiary-accent hover:bg-primary-fixed",
+    "bg-transparent text-primary hover:bg-primary-container/60",
   subtle:
-    "bg-primary-fixed text-on-primary-fixed hover:bg-tertiary-fixed-dim",
+    "bg-primary-container text-on-primary-container hover:bg-primary-fixed-dim",
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-9 px-4 text-body-sm gap-1.5",
-  md: "h-11 px-6 text-[15px] gap-2",
+  sm: "min-h-[36px] px-3 font-label text-label-md gap-1.5",
+  md: "min-h-[44px] px-5 font-label text-label-lg gap-2",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -42,7 +42,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-full font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full transition-colors duration-[120ms] ease-out disabled:cursor-not-allowed disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...rest}
     >
       {icon && <Icon name={icon} className={`text-[18px] ${iconClassName}`} />}

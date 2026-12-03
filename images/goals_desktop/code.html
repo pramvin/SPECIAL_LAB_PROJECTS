@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Goals — PlanWise AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0071e3',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0077ed',
+        'primary-container': '#ecf0ff',
+        'on-primary-container': '#00458f',
+        'surface': '#ffffff',
+        'on-surface': '#1d1d1f',
+        'surface-section': '#f5f5f7',
+        'on-surface-variant': '#6e6e73',
+        'muted': '#86868b',
+        'outline': '#d2d2d7',
+        'positive': '#1d8f4e',
+        'positive-container': '#eaf7ef',
+        'on-positive-container': '#146c3a',
+        'negative': '#d70015',
+        'warning': '#fff1f0',
+        'on-warning': '#b42318',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Sticky Desktop Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg h-[60px] flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-8 h-8 rounded-sm bg-on-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="7.5" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="2.5 2.5"></circle>
+            <path d="M5 12.5L8.5 9L11.2 11.2L15 6.8" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">PlanWise AI</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-0.5">
+        <a href="#trade-ideas" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0" data-design-text-token="label-md">Trade ideas</a>
+        <a href="#goals" aria-current="page" class="px-3 py-2 rounded-full bg-surface-section text-on-surface font-label text-label-md shrink-0" data-design-text-token="label-md">Goals</a>
+        <a href="#watchlist" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0" data-design-text-token="label-md">Watchlist</a>
+        <a href="#paper-trading" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0" data-design-text-token="label-md">Paper Trading</a>
+        <a href="#assistant" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0" data-design-text-token="label-md">Plan &amp; Assistant</a>
+        <a href="#settings" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0" data-design-text-token="label-md">Settings &amp; Privacy</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-section border border-outline">
+          <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">$1,000.00 · +0.0% · 0 open</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Simulated</span>
+        </div>
+        <button type="button" class="px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md shrink-0" data-design-text-token="label-md">Log out</button>
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0" aria-label="Account avatar">MK</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-lg py-section flex flex-col gap-section">
+
+    <!-- Header -->
+    <section class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <div class="flex items-center gap-2">
+          <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">Financial Goals</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-section text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">User Input</span>
+        </div>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Track savings targets, monthly contributions, and pacing adjustments in one calm view.
+        </p>
+      </div>
+      <button type="button" class="min-h-[44px] px-6 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+        Add goal
+      </button>
+    </section>
+
+    <!-- Summary Band -->
+    <section class="bg-surface-section rounded-xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total saved</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$34,800</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Combined target</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$65,000</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Aggregate funded</span>
+        <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">53.5%</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monthly velocity</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$1,450 / mo</span>
+      </div>
+    </section>
+
+    <!-- Tabs + Goal Cards -->
+    <section class="flex flex-col gap-6">
+      <div role="tablist" aria-label="Goal status" class="flex items-center gap-2 border-b border-outline pb-3">
+        <button role="tab" type="button" aria-selected="true" class="min-h-[40px] px-4 rounded-full bg-on-surface text-surface font-label text-label-md" data-design-text-token="label-md">Active (2)</button>
+        <button role="tab" type="button" aria-selected="false" class="min-h-[40px] px-4 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md" data-design-text-token="label-md">Paused (1)</button>
+        <button role="tab" type="button" aria-selected="false" class="min-h-[40px] px-4 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md" data-design-text-token="label-md">Archived (0)</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Goal 1: On track -->
+        <article class="bg-surface border border-outline rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <!-- Progress Ring (72%) -->
+              <svg width="64" height="64" viewBox="0 0 64 64" class="shrink-0" role="img" aria-label="72% funded">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#f5f5f7" stroke-width="6"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#0071e3" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="45.74" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+                <text x="32" y="36" text-anchor="middle" fill="#1d1d1f" font-size="13" font-weight="600">72%</text>
+              </svg>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Emergency Reserve</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Target date: Aug 2027</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">On track</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 py-4 border-y border-outline tabular-nums">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Current / Target</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">$18,000 / $25,000</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monthly contribution</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">$850 / mo</span>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            At $850/mo, you reach $25,000 on schedule without changing your other goals.
+          </p>
+        </article>
+
+        <!-- Goal 2: Behind with Rebalance -->
+        <article class="bg-surface border border-outline rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <!-- Progress Ring (42%) -->
+              <svg width="64" height="64" viewBox="0 0 64 64" class="shrink-0" role="img" aria-label="42% funded">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#f5f5f7" stroke-width="6"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#0071e3" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="94.75" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+                <text x="32" y="36" text-anchor="middle" fill="#1d1d1f" font-size="13" font-weight="600">42%</text>
+              </svg>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Home Down Payment</h2>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Target date: Oct 2028</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0" data-design-text-token="label-sm">Behind</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 py-4 border-y border-outline tabular-nums">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Current / Target</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">$16,800 / $40,000</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monthly contribution</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">$600 / mo</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-surface-section rounded-lg p-3.5">
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              Rebalance: +$150/mo closes the gap by Oct 2028.
+            </p>
+            <button type="button" class="min-h-[36px] px-3 rounded-full text-on-primary-container hover:bg-primary-container/60 font-label text-label-md" data-design-text-token="label-md">Apply</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Goal projections are simple linear estimates based on your entered monthly contributions and do not assume investment returns.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-outline bg-surface">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-6 flex flex-wrap items-center justify-between gap-4 text-on-surface-variant font-body text-body-sm">
+      <p data-design-text-token="body-sm">Simulated trading only. Not investment advice. No real orders or money are moved.</p>
+      <p data-design-text-token="body-sm">PlanWise AI · Consumer Finance Prototype</p>
+    </div>
+  </footer>
+
+
+
+</body></html>

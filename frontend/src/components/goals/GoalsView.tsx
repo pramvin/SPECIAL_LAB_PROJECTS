@@ -47,18 +47,18 @@ function DraftGoalCard() {
         {DRAFT_GOAL.steps.map((step) => (
           <div
             key={step.label}
-            className="flex flex-col gap-1 rounded-xl bg-surface-container-low p-4"
+            className="flex flex-col gap-1 rounded-xl bg-surface-section p-4"
           >
-            <span className="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+            <span className="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
               {step.label}
               <Icon
                 name={step.done ? "check" : "radio_button_unchecked"}
-                className={`text-[15px] ${step.done ? "text-tertiary-accent" : "text-on-surface-variant"}`}
+                className={`text-[15px] ${step.done ? "text-primary" : "text-on-surface-variant"}`}
               />
             </span>
             <span
-              className={`font-body-sm text-body-sm ${
-                step.done ? "text-on-surface" : "text-error"
+              className={`font-body text-body-sm ${
+                step.done ? "text-on-surface" : "text-negative"
               }`}
             >
               {step.value}
@@ -66,13 +66,13 @@ function DraftGoalCard() {
           </div>
         ))}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-container-high pt-5">
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline pt-5">
+        <span className="font-body text-body-sm text-on-surface-variant">
           {DRAFT_GOAL.note}
         </span>
         <button
           type="button"
-          className="font-body-sm text-body-sm font-medium text-error hover:underline"
+          className="font-body text-body-sm font-medium text-negative hover:underline"
         >
           Discard draft
         </button>
@@ -99,7 +99,7 @@ export function GoalsView() {
           <SectionLabel>
             {GOALS_SUMMARY.eyebrow} · {GOALS_SUMMARY.activePoolsLabel}
           </SectionLabel>
-          <h1 className="max-w-3xl font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-headline-lg">
+          <h1 className="max-w-3xl font-display text-display-lg-mobile text-on-surface sm:text-display-lg">
             {GOALS_SUMMARY.title}
           </h1>
           <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
@@ -112,7 +112,7 @@ export function GoalsView() {
           <div
             role="tablist"
             aria-label="Goal status"
-            className="inline-flex items-center rounded-full bg-surface-container-low p-1"
+            className="inline-flex items-center rounded-full bg-surface-section p-1"
           >
             {TABS.map((t) => (
               <button
@@ -120,9 +120,9 @@ export function GoalsView() {
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-body-sm text-body-sm font-medium transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-body-sm font-medium transition-colors ${
                   tab === t.id
-                    ? "bg-white text-on-surface shadow-sm"
+                    ? "bg-surface text-on-surface shadow-sm"
                     : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
@@ -139,41 +139,41 @@ export function GoalsView() {
 
       <Card className="grid gap-6 md:grid-cols-3">
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Portfolio target velocity
           </span>
           <span className="font-metric-md text-metric-md tabular-nums text-on-surface">
             {formatCurrency(GOALS_SUMMARY.velocity)}
-            <span className="ml-1 font-body-sm text-body-sm text-on-surface-variant">
+            <span className="ml-1 font-body text-body-sm text-on-surface-variant">
               /month
             </span>
           </span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Aggregated automatic debit
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Combined target
           </span>
           <span className="font-metric-md text-metric-md tabular-nums text-on-surface">
             {formatCurrency(GOALS_SUMMARY.combinedTarget, { decimals: 2 })}
           </span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Across all active goals
           </span>
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               Aggregate funded
             </span>
-            <span className="font-title-md text-title-md tabular-nums text-tertiary-accent">
+            <span className="font-title text-title-md tabular-nums text-primary">
               {GOALS_SUMMARY.aggregateFundedPct}%
             </span>
           </div>
           <ProgressBar value={GOALS_SUMMARY.aggregateFundedPct} size="md" />
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Example data only
           </span>
         </div>
@@ -189,10 +189,10 @@ export function GoalsView() {
         ) : (
           <Card className="flex flex-col items-center gap-3 py-16 text-center">
             <Icon name="inbox" className="text-[32px] text-on-surface-variant" />
-            <span className="font-title-md text-title-md text-on-surface">
+            <span className="font-title text-title-md text-on-surface">
               {emptyCopy[tab]}
             </span>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               Example data only.
             </span>
           </Card>
@@ -206,16 +206,16 @@ export function GoalsView() {
           title={ADVISORY_GUIDELINE.title}
           subtitle="Illustrative guideline, not personalized advice."
         />
-        <p className="max-w-3xl font-body-md text-body-md text-on-surface-variant">
+        <p className="max-w-3xl font-body text-body-md text-on-surface-variant">
           {ADVISORY_GUIDELINE.body}
         </p>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-container-high pt-4">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline pt-4">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Guideline revision {ADVISORY_GUIDELINE.revision}
           </span>
           <a
             href="#"
-            className="font-body-sm text-body-sm font-medium text-tertiary-accent hover:underline"
+            className="font-body text-body-sm font-medium text-primary hover:underline"
           >
             View allocation policy
           </a>
