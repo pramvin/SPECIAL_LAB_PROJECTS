@@ -213,6 +213,9 @@ export function IdeasView({
   portfolio: Portfolio | null;
   watchlist: Set<string>;
 }) {
+  const hasExampleData = items?.some((r) => r.is_example) ?? false;
+  const asOf = items?.[0]?.as_of ?? null;
+
   return (
     <div className="flex flex-col gap-10 lg:gap-12">
       <header className="flex flex-col gap-6">
@@ -249,14 +252,24 @@ export function IdeasView({
         </div>
       </header>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface-section px-5 py-4">
-        <ProvenanceBadge provenance="example" label="Example Data" />
+      {hasExampleData && (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface-section px-5 py-4">
+          <ProvenanceBadge provenance="example" label="Example Data" />
+          <p className="font-body text-body-sm text-on-surface-variant">
+            Prices, scores, and position sizes are placeholders until the live
+            pipeline is connected. Headlines are real; sentiment labels are
+            model guesses. This is not investment advice.
+          </p>
+        </div>
+      )}
+
+      {items && items.length > 0 && !hasExampleData && (
         <p className="font-body text-body-sm text-on-surface-variant">
-          Prices, scores, and position sizes are placeholders until the live
-          pipeline is connected. Headlines are real; sentiment labels are model
-          guesses. This is not investment advice.
+          Based on daily closing prices as of {asOf ?? "the latest available date"}.
+          Latest quotes are delayed and may differ from the entry price. Not
+          investment advice.
         </p>
-      </div>
+      )}
 
       {items === null && (
         <p className="font-body text-body-md text-negative">

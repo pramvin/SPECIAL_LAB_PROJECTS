@@ -57,21 +57,11 @@ export default async function StockPage({
         asOf={lastBar?.date ?? null}
       />
       <PriceChart ticker={prices.ticker} bars={prices.bars} />
-      {prices.price !== null && prices.bars.length > 0 ? (
-        <StockDetail
-          key={`${prices.ticker}-${horizon}`}
-          ticker={prices.ticker}
-          horizon={horizon}
-        />
-      ) : (
-        <Card as="section">
-          <CardHeader
-            title="Analysis needs price history"
-            icon="info"
-            subtitle="The news, chart, and social read starts after the price history is loaded."
-          />
-        </Card>
-      )}
+      <StockDetail
+        key={`${prices.ticker}-${horizon}`}
+        ticker={prices.ticker}
+        horizon={horizon}
+      />
       <NoticeBanner icon="info" tone="neutral" title="Not investment advice">
         The news, social and chart reads are written by a model from public
         data and have not been backtested. Labels can be wrong.
