@@ -22,7 +22,7 @@ const usd = (n: number) =>
 function Quote({ i }: { i: Instrument }) {
   if (i.price === null) {
     return (
-      <span className="font-body-sm text-body-sm text-on-surface-variant">
+      <span className="font-body text-body-sm text-on-surface-variant">
         No price data
       </span>
     );
@@ -32,11 +32,11 @@ function Quote({ i }: { i: Instrument }) {
   return (
     <span
       title={`Last close${i.price_date ? ` on ${i.price_date}` : ""}`}
-      className="flex flex-col items-end font-body-sm text-body-sm tabular-nums"
+      className="flex flex-col items-end font-body text-body-sm tabular-nums"
     >
       <span className="text-on-surface">{usd(i.price)}</span>
       {i.change !== null && i.change_pct !== null && (
-        <span className={up ? "text-provenance-input-text" : "text-error"}>
+        <span className={up ? "text-on-positive-container" : "text-negative"}>
           {sign}
           {Math.abs(i.change_pct).toFixed(2)}%
         </span>
@@ -62,14 +62,14 @@ function Row({
     <li className="flex flex-wrap items-center gap-4 py-4 first:pt-0 last:pb-0">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-center gap-2">
-          <span className="font-title-md text-title-md text-on-surface">
+          <span className="font-title text-title-md text-on-surface">
             {i.ticker}
           </span>
           <Badge tone={i.kind === "etf" ? "info" : "neutral"}>
             {i.kind === "etf" ? "ETF" : "S&P 500"}
           </Badge>
         </div>
-        <span className="truncate font-body-sm text-body-sm text-on-surface-variant">
+        <span className="truncate font-body text-body-sm text-on-surface-variant">
           {i.name}
           {i.gics_sector ? ` · ${i.gics_sector}` : ""}
         </span>
@@ -196,7 +196,7 @@ export function WatchlistView({ initial }: { initial: WatchlistItem[] | null }) 
     <div className="flex flex-col gap-8 lg:gap-10">
       <header className="flex flex-col gap-4">
         <SectionLabel>Research</SectionLabel>
-        <h1 className="max-w-3xl font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-headline-lg">
+        <h1 className="max-w-3xl font-display text-display-lg-mobile text-on-surface sm:text-display-lg">
           Search &amp; watchlist
         </h1>
         <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
@@ -212,7 +212,7 @@ export function WatchlistView({ initial }: { initial: WatchlistItem[] | null }) 
       </NoticeBanner>
 
       {actionError && (
-        <p role="alert" className="font-body-md text-body-md text-error">
+        <p role="alert" className="font-body text-body-md text-negative">
           {actionError}
         </p>
       )}
@@ -244,10 +244,10 @@ export function WatchlistView({ initial }: { initial: WatchlistItem[] | null }) 
                 type="button"
                 aria-pressed={group === g.value}
                 onClick={() => setGroup(g.value)}
-                className={`rounded-full px-4 py-2 font-body-sm text-body-sm font-medium transition-colors ${
+                className={`rounded-full px-4 py-2 font-body text-body-sm font-medium transition-colors ${
                   group === g.value
                     ? "bg-on-surface text-white"
-                    : "bg-surface-container-low text-on-surface hover:bg-surface-container-high"
+                    : "bg-surface-section text-on-surface hover:bg-surface-container-high"
                 }`}
               >
                 {g.label}
@@ -257,14 +257,14 @@ export function WatchlistView({ initial }: { initial: WatchlistItem[] | null }) 
         </div>
 
         {searchError && (
-          <p role="alert" className="font-body-md text-body-md text-error">
+          <p role="alert" className="font-body text-body-md text-negative">
             {searchError}
           </p>
         )}
         {!searchError && (
           <p
             aria-live="polite"
-            className="font-body-sm text-body-sm text-on-surface-variant"
+            className="font-body text-body-sm text-on-surface-variant"
           >
             {searching
               ? "Searching…"
@@ -296,12 +296,12 @@ export function WatchlistView({ initial }: { initial: WatchlistItem[] | null }) 
           subtitle={`${watchlist.length} saved ${watchlist.length === 1 ? "ticker" : "tickers"}`}
         />
         {initial === null && (
-          <p role="alert" className="font-body-md text-body-md text-error">
+          <p role="alert" className="font-body text-body-md text-negative">
             Could not load your saved list. Is the backend running?
           </p>
         )}
         {initial !== null && watchlist.length === 0 && (
-          <p className="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+          <p className="flex items-center gap-2 font-body text-body-md text-on-surface-variant">
             <Icon name="star_outline" className="text-[20px]" />
             Nothing saved yet. Use Add on a search result.
           </p>

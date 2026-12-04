@@ -9,10 +9,10 @@ const CONFIG: Record<
     label: "User Input",
     icon: "edit",
     className:
-      "bg-provenance-input-bg text-provenance-input-text border-provenance-input-border",
+      "bg-provenance-input-bg text-on-positive-container border-provenance-input-border",
   },
   ai: {
-    label: "AI · Assumptions",
+    label: "AI · Not validated",
     icon: "auto_awesome",
     className:
       "bg-provenance-ai-bg text-provenance-ai-text border-provenance-ai-border",
@@ -48,7 +48,7 @@ export function ProvenanceBadge({
   return (
     <span
       title={label ?? config.label}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 font-body-sm text-[11px] font-medium ${config.className} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 font-label text-label-sm ${config.className} ${className}`}
     >
       <Icon name={config.icon} className="text-[12px]" />
       <span className="whitespace-nowrap">{label ?? config.label}</span>

@@ -109,7 +109,7 @@ export function NewsGauge({ block }: { block: NewsRead }) {
                 </text>
               )}
             </svg>
-            <div className="flex w-full max-w-[300px] justify-between font-body-sm text-body-sm text-on-surface-variant">
+            <div className="flex w-full max-w-[300px] justify-between font-body text-body-sm text-on-surface-variant">
               <span>Negative</span>
               <span>Positive</span>
             </div>
@@ -120,7 +120,7 @@ export function NewsGauge({ block }: { block: NewsRead }) {
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-on-surface-variant">
             <span className="flex items-center gap-1.5">
               <span aria-hidden className="inline-block size-2.5 rounded-full bg-[#166534]" />
               Positive {block.counts.positive}
@@ -136,7 +136,7 @@ export function NewsGauge({ block }: { block: NewsRead }) {
           </div>
 
           {block.summary && (
-            <p className="mt-3 font-body-md text-body-md text-on-surface">
+            <p className="mt-3 font-body text-body-md text-on-surface">
               {block.summary}
             </p>
           )}

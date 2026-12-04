@@ -41,7 +41,7 @@ export function DataStatus({ status }: { status: DataStatusData | null }) {
   const nowIso = now ? now.toISOString() : null;
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-body-sm text-body-sm text-on-surface-variant">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-sm text-on-surface-variant">
       <span className="inline-flex items-center gap-2">
         <span className="h-2 w-2 animate-pulse rounded-full bg-tertiary-accent" />
         <span>

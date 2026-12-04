@@ -61,13 +61,13 @@ export function WatchButton({
       disabled={pending}
       aria-pressed={on}
       title={error ?? undefined}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-body-sm text-body-sm font-semibold ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-body text-body-sm font-semibold ${
         on
-          ? "border-amber-200 bg-amber-50 text-amber-800"
-          : "border-surface-container-high bg-white text-on-surface"
+          ? "border-warning bg-warning text-on-warning"
+          : "border-outline bg-surface text-on-surface"
       } ${error ? "ring-1 ring-error" : ""}`}
     >
-      <Icon name="star" className={`text-[16px] ${on ? "text-amber-500" : ""}`} />
+      <Icon name="star" className={`text-[16px] ${on ? "text-warning" : ""}`} />
       {on ? "Watching" : "Watch"}
     </button>
   );
@@ -114,8 +114,8 @@ export function TradeRow({
     const now = position.current_price ?? livePrice;
     const pnl = position.unrealized_pnl;
     return (
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-surface-container-high pt-5">
-        <span className="rounded-lg bg-green-50 px-2.5 py-1 text-[12px] font-bold uppercase text-green-700">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-outline pt-5">
+        <span className="rounded-lg bg-positive-container px-2.5 py-1 text-[12px] font-bold uppercase text-on-positive-container">
           You hold · {position.side} {position.leverage}x
         </span>
         <Metric label="Invested" value={usd(position.amount_deducted)} />
@@ -128,7 +128,7 @@ export function TradeRow({
               ? "—"
               : `${signed(pnl)} (${position.unrealized_pnl_pct?.toFixed(2)}%)`
           }
-          tone={pnl !== null && pnl < 0 ? "text-error" : "text-green-700"}
+          tone={pnl !== null && pnl < 0 ? "text-negative" : "text-on-positive-container"}
         />
         <span className="flex-1" />
         <button
@@ -137,11 +137,11 @@ export function TradeRow({
           onClick={() =>
             run(() => call(`/api/positions/${position.id}/close`, "POST"))
           }
-          className="rounded-xl bg-red-50 px-4 py-2.5 font-body-sm text-body-sm font-semibold text-error disabled:opacity-60"
+          className="rounded-xl bg-warning px-4 py-2.5 font-body text-body-sm font-semibold text-negative disabled:opacity-60"
         >
           Close position
         </button>
-        {error && <p className="w-full text-body-sm text-error">{error}</p>}
+        {error && <p className="w-full text-body-sm text-negative">{error}</p>}
       </div>
     );
   }
@@ -152,17 +152,17 @@ export function TradeRow({
 
   if (!open) {
     return (
-      <div className="flex flex-wrap items-center gap-3 border-t border-surface-container-high pt-5">
+      <div className="flex flex-wrap items-center gap-3 border-t border-outline pt-5">
         <button
           type="button"
           onClick={() => setOpen(true)}
           disabled={balance < 1}
-          className="rounded-xl bg-on-surface px-5 py-2.5 font-body-sm text-body-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-xl bg-on-surface px-5 py-2.5 font-body text-body-sm font-semibold text-white disabled:opacity-50"
         >
           Open position
         </button>
         <span className="flex-1" />
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           Available <b className="text-on-surface">{usd(balance)}</b>
         </span>
       </div>
@@ -170,12 +170,12 @@ export function TradeRow({
   }
 
   return (
-    <div className="grid gap-5 rounded-2xl bg-surface-container-low p-5 md:grid-cols-[1.2fr_1fr]">
+    <div className="grid gap-5 rounded-2xl bg-surface-section p-5 md:grid-cols-[1.2fr_1fr]">
       <div className="flex flex-col gap-4">
-        <h3 className="font-title-md text-title-md text-on-surface">
+        <h3 className="font-title text-title-md text-on-surface">
           Open a paper position in {ticker}
         </h3>
-        <label className="flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+        <label className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
           Amount (cash margin) · Long only
           <input
             type="number"
@@ -184,7 +184,7 @@ export function TradeRow({
             step="1"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="rounded-xl border border-surface-container-high bg-white px-3 py-2 text-[16px] font-semibold tabular-nums text-on-surface"
+            className="rounded-xl border border-outline bg-surface px-3 py-2 text-[16px] font-semibold tabular-nums text-on-surface"
           />
         </label>
         <div className="flex flex-wrap gap-2">
@@ -193,7 +193,7 @@ export function TradeRow({
               key={pct}
               type="button"
               onClick={() => setAmount(String(Math.max(1, Math.floor((balance * pct) / 100))))}
-              className="rounded-full border border-surface-container-high bg-white px-3 py-1 text-[12.5px] font-semibold"
+              className="rounded-full border border-outline bg-surface px-3 py-1 text-[12.5px] font-semibold"
             >
               {pct}%
             </button>
@@ -201,12 +201,12 @@ export function TradeRow({
           <button
             type="button"
             onClick={() => setAmount(String(Math.floor(balance * 100) / 100))}
-            className="rounded-full border border-surface-container-high bg-white px-3 py-1 text-[12.5px] font-semibold"
+            className="rounded-full border border-outline bg-surface px-3 py-1 text-[12.5px] font-semibold"
           >
             Max
           </button>
         </div>
-        <label className="flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+        <label className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
           <span>
             Leverage: <b className="text-on-surface">{leverage}x</b>
             {leverage === 1 ? " · no leverage" : " · losses grow with leverage"}
@@ -222,13 +222,13 @@ export function TradeRow({
         </label>
       </div>
       <div className="flex flex-col gap-3">
-        <dl className="flex flex-col gap-1.5 rounded-2xl bg-white p-4 font-body-sm text-body-sm">
+        <dl className="flex flex-col gap-1.5 rounded-2xl bg-surface p-4 font-body text-body-sm">
           <Row label="Entry price (card)" value={usd(entry)} />
           <Row label="Notional" value={usd(notional)} />
           <Row label="Quantity" value={`${(notional / entry).toFixed(3)} shares`} />
           <Row label="Balance after" value={usd(balance - (valid ? value : 0))} />
         </dl>
-        <p className="rounded-xl bg-amber-50 px-3 py-2 text-[12.5px] text-amber-800">
+        <p className="rounded-xl bg-warning px-3 py-2 text-[12.5px] text-on-warning">
           Paper money. The fill uses the latest daily close in our data, so it can
           differ from the card price. Positions do not close by themselves.
           {leverage > 1 && " With leverage you can lose more than the margin."}
@@ -237,7 +237,7 @@ export function TradeRow({
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="flex-1 rounded-xl bg-white px-4 py-2.5 font-body-sm text-body-sm font-semibold"
+            className="flex-1 rounded-xl bg-surface px-4 py-2.5 font-body text-body-sm font-semibold"
           >
             Cancel
           </button>
@@ -254,17 +254,17 @@ export function TradeRow({
                 }),
               )
             }
-            className="flex-1 rounded-xl bg-green-700 px-4 py-2.5 font-body-sm text-body-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-xl bg-positive px-4 py-2.5 font-body text-body-sm font-semibold text-white disabled:opacity-50"
           >
             Confirm Long {valid ? usd(value) : ""}
           </button>
         </div>
         {!valid && amount !== "" && (
-          <p className="text-body-sm text-error">
+          <p className="text-body-sm text-negative">
             Amount must be more than $0 and at most your balance.
           </p>
         )}
-        {error && <p className="text-body-sm text-error">{error}</p>}
+        {error && <p className="text-body-sm text-negative">{error}</p>}
       </div>
     </div>
   );

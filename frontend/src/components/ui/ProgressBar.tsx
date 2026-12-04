@@ -14,7 +14,7 @@ export function ProgressBar({
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div
-      className={`w-full overflow-hidden rounded-full bg-surface-container-high ${
+      className={`w-full overflow-hidden rounded-full bg-surface-section ${
         size === "sm" ? "h-1.5" : "h-2.5"
       } ${className}`}
       role="progressbar"
@@ -25,7 +25,7 @@ export function ProgressBar({
     >
       <div
         className={`h-full rounded-full transition-all ${
-          tone === "secondary" ? "bg-on-surface" : "bg-primary-container"
+          tone === "secondary" ? "bg-on-surface" : "bg-primary"
         }`}
         style={{ width: `${clamped}%` }}
       />

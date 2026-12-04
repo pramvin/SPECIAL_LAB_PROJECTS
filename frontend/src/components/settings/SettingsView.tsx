@@ -68,7 +68,7 @@ export function SettingsView() {
     <div className="flex flex-col gap-8 lg:gap-10">
       <header className="flex flex-col gap-4">
         <SectionLabel>Workspace controls</SectionLabel>
-        <h1 className="max-w-3xl font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-headline-lg">
+        <h1 className="max-w-3xl font-display text-display-lg-mobile text-on-surface sm:text-display-lg">
           Settings &amp; privacy
         </h1>
         <p className="max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
@@ -87,10 +87,10 @@ export function SettingsView() {
         <div className="flex items-center gap-4">
           <MaskedAvatar name={PROFILE.name} size={52} />
           <div className="flex flex-col gap-1">
-            <span className="font-title-md text-title-md text-on-surface">
+            <span className="font-title text-title-md text-on-surface">
               {PROFILE.name}
             </span>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               Synthetic profile · demo mode
             </span>
           </div>
@@ -111,7 +111,7 @@ export function SettingsView() {
             >
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-title-md text-title-md text-on-surface">
+                  <span className="font-title text-title-md text-on-surface">
                     {setting.title}
                   </span>
                   {!setting.supported && (
@@ -120,7 +120,7 @@ export function SettingsView() {
                     </Badge>
                   )}
                 </div>
-                <span className="max-w-2xl font-body-sm text-body-sm text-on-surface-variant">
+                <span className="max-w-2xl font-body text-body-sm text-on-surface-variant">
                   {setting.description}
                 </span>
               </div>
@@ -166,10 +166,10 @@ export function SettingsView() {
           ].map((item) => (
             <div
               key={item.provenance}
-              className="flex items-center gap-3 rounded-xl bg-surface-container-low p-4"
+              className="flex items-center gap-3 rounded-xl bg-surface-section p-4"
             >
               <ProvenanceBadge provenance={item.provenance} />
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-on-surface-variant">
                 {item.text}
               </span>
             </div>
@@ -187,7 +187,7 @@ export function SettingsView() {
           {OPEN_POINTS.map((point) => (
             <li
               key={point}
-              className="flex items-center gap-3 font-body-md text-body-md text-on-surface-variant"
+              className="flex items-center gap-3 font-body text-body-md text-on-surface-variant"
             >
               <Icon
                 name="radio_button_unchecked"

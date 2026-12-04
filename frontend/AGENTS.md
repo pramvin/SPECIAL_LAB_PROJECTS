@@ -48,9 +48,9 @@ There is no test runner configured yet. If tests are added, document them here.
 - `src/components/{ideas,watchlist,wallet,goals,assistant,settings}/` — feature views.
 - `src/lib/data/` — mock data modules (the only source of figures).
 - `src/lib/format.ts` — currency/percent/date helpers. Keep isolated.
-- `src/app/globals.css` — Apple-inspired light design tokens (Tailwind v4
-  `@theme`). Neutral surfaces, near-black text, one blue accent, balanced
-  spacing, and large type.
+- `src/app/globals.css` — editorial light design tokens (Tailwind v4
+  `@theme`). White/section-gray surfaces, near-black text, one blue accent,
+  balanced spacing, and Archivo/Recursive/Source Code Pro typography.
 
 ## Conventions
 
