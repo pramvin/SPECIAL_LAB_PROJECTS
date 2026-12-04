@@ -1,6 +1,7 @@
 """Card headlines, latest-news feed and price series (no network).
 Run from Backend/:  .venv/bin/python -m unittest tests.test_card_news -v"""
 import os
+import gc
 import sqlite3
 import tempfile
 import threading
@@ -54,6 +55,7 @@ class RecommendationsApiTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = os.path.join(directory.name, "rec.db")
+        self.addCleanup(gc.collect)
         conn = sqlite3.connect(self.path)
         try:
             conn.executescript(main.SCHEMA)
@@ -61,7 +63,7 @@ class RecommendationsApiTest(unittest.TestCase):
             conn.executescript(
                 "CREATE TABLE news_scores (news_id INTEGER, model TEXT, sentiment TEXT, scored_at TEXT);"
                 "INSERT INTO users VALUES (1, 'one@example.test', 'x', 0);"
-                f"INSERT INTO sessions VALUES ('tok', 1, {int(time.time()) + 3600});"
+                f"INSERT INTO sessions VALUES ('{main.hash_session_token('tok')}', 1, {int(time.time()) + 3600});"
             )
             conn.execute(
                 "INSERT INTO recommendations (ticker, name, sector, horizon, entry, stop, target, score, reasons, "
@@ -110,18 +112,19 @@ class NewsApiTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = os.path.join(directory.name, "api.db")
+        self.addCleanup(gc.collect)
         conn = sqlite3.connect(self.path)
         try:
             conn.executescript(
                 "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT);"
-                "CREATE TABLE sessions (token TEXT PRIMARY KEY, user_id INTEGER, expires_at INTEGER);"
+                "CREATE TABLE sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER, expires_at INTEGER);"
                 "CREATE TABLE recommendations (id INTEGER PRIMARY KEY, ticker TEXT, name TEXT, "
                 "  horizon TEXT, in_top INTEGER, news TEXT);"
                 "CREATE TABLE prices (ticker TEXT, date TEXT, open REAL, high REAL, low REAL, "
                 "  close REAL, volume INTEGER);"
                 "CREATE TABLE news_scores (news_id INTEGER, model TEXT, sentiment TEXT, scored_at TEXT);"
                 "INSERT INTO users VALUES (1, 'one@example.test');"
-                f"INSERT INTO sessions VALUES ('tok', 1, {int(time.time()) + 3600});"
+                f"INSERT INTO sessions VALUES ('{main.hash_session_token('tok')}', 1, {int(time.time()) + 3600});"
                 "INSERT INTO recommendations (ticker, name, horizon, in_top, news) "
                 "  VALUES ('AAA', 'Acme', '1w', 1, '[]');"
                 "INSERT INTO recommendations (ticker, name, horizon, in_top, news) "

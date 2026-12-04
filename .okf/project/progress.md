@@ -3,7 +3,7 @@ type: Progress
 title: Stage and task status
 description: Status of the 8 pipeline stages and the tasks still open
 tags: [status]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-24T03:00:00Z }
+generated: { by: codex/gpt-6, at: 2026-12-04T12:55:17Z }
 ---
 
 Status: ✅ Done · 🟡 Built, unvalidated · ⬜ Todo · ⏸ Deferred (user brings it back) · ❌ Dropped
@@ -43,7 +43,9 @@ Status: ✅ Done · 🟡 Built, unvalidated · ⬜ Todo · ⏸ Deferred (user br
 | T15 | Direction (up/down) prediction from news, chart, RSI/MACD, ML | ❌ dropped 2026-11-06 · [Direction prediction](/experiments/direction-prediction.md) |
 | T16 | News sentiment: Laya removed, local ML model trained on Kaggle (2026-11-06), `pipeline.sentiment` run on 530 headlines, card UI shows labels + News mood bar ✅ · headlines exist for only 12 tickers, so run `pipeline.news` for the current ideas ⬜ · labels unvalidated vs humans ⬜ | 🟡 |
 | T18 | Hourly news routine: archive, score, price reaction after each headline, local LaunchAgent (built 2026-11-21, ran on Neon; the AI filter and quick-review steps were removed 2026-11-24) | 🟡 · [Hourly news routine](/architecture/news-routine.md) |
-| T19 | Market context data (earnings calendar, intraday volume, S&P 500 membership log) and shadow Top 5 portfolios (8 recipes incl. 2 random controls, scored vs SPY): built 2026-11-21 with 36 tests, tried on a scratch DB only, intraday not yet seen on a live session, no results yet · Neon refreshed by hand on 2026-11-21 (ingest + rank) and shadow day 1 logged; a daily ingest + rank is not scheduled ⬜ | 🟡 · [Market context data](/architecture/market-context-data.md) · [Shadow Top 5 portfolios](/architecture/shadow-portfolios.md) |
+| T19 | Market context data and shadow Top 5 portfolios: built with scratch-DB tests; intraday live-session validation and portfolio results remain pending. Weekday ingest + rank workflow is implemented locally at 23:30 UTC, with manual dispatch, a required PostgreSQL secret and serialized runs; publication and a GitHub run remain pending. | 🟡 · [Market context data](/architecture/market-context-data.md) · [Shadow Top 5 portfolios](/architecture/shadow-portfolios.md) · [Daily refresh](/runbooks/daily-refresh.md) |
 | T17 | Wallet + trading DB: `wallet.py` / `trading.py`, startup schema, endpoints, tests, docs | 🟡 due Friday |
 
 Experiment results: [Results](/experiments/results.md)
+
+Backend security: SHA-256 session storage and repeatable legacy migration are implemented locally on `feature/Security`; see [Auth and security](/architecture/auth-security.md). Stage 4 dependency review is resolved: `httpx2` and `PyYAML` are declared; all 327 tests pass in a clean requirements-only Python 3.14.5 environment using `httpx2` 2.18.0, with no legacy `httpx` installed. `pip check` passes. No commit or push.

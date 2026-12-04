@@ -1,4 +1,6 @@
 fastapi
+httpx2
+PyYAML
 uvicorn
 requests
 yfinance
