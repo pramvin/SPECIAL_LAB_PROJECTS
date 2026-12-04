@@ -3,7 +3,7 @@ type: Tech Context
 title: Tech stack and cautions
 description: Stack, ports, and tooling cautions (commands live in runbooks)
 tags: [tech]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-17T21:00:00Z }
+generated: { by: codex/gpt-6, at: 2026-12-04T12:55:17Z }
 ---
 
 - **Frontend:** Next.js **v16** (breaking changes: read `frontend/node_modules/next/dist/docs/` before writing code) + React + TS · port 3000 (use `-p 3001` if it clashes with another project)
@@ -12,6 +12,8 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-11-17T21:00:00Z }
 - Data: [Data sources](/architecture/data-sources.md) · commands: [Daily refresh](/runbooks/daily-refresh.md), [Kaggle gateways](/runbooks/kaggle-gateways.md)
 
 # Cautions
+
+- Backend test dependencies are declared in `Backend/requirements.txt`: `httpx2` supplies Starlette TestClient and `PyYAML` parses workflow configuration tests. Use an isolated Python 3.14 environment installed from that file; assert `starlette.testclient.httpx.__name__ == "httpx2"` before running `python -m unittest discover -s tests` from `Backend/` so a legacy `httpx` fallback cannot hide compatibility gaps. Verified on Python 3.14.5 with `httpx2` 2.18.0 and PyYAML 6.0.4: all 327 tests and `pip check` pass, with legacy `httpx` absent.
 
 - **Never install torch/transformers or run LLM/deep models on the user's machine** (scikit-learn joblib models are fine)
 - `Backend/.env` is secret: never print its contents · **never guess a token character by character** (blocked as credential guessing)
