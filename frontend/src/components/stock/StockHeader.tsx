@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { DelayedQuote } from "@/components/stock/DelayedQuote";
 
 const usd = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -63,6 +64,7 @@ export function StockHeader({
               Last close {asOf} · not a live price
             </span>
           )}
+          <DelayedQuote key={ticker} ticker={ticker} />
         </div>
       </div>
 

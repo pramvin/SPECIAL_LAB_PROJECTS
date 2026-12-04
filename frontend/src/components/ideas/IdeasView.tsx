@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { ProvenanceBadge } from "@/components/ui/ProvenanceBadge";
+import { quoteTime } from "@/lib/format";
 import { TradeRow, WatchButton } from "./CardActions";
 import { LatestNews } from "./LatestNews";
 import { SentimentBadge } from "./SentimentBadge";
@@ -33,18 +34,6 @@ const SECTOR_LABEL: Record<string, string> = {
   real_estate: "Real Estate",
   utilities: "Utilities",
 };
-
-function quoteTime(iso: string) {
-  return (
-    new Date(iso).toLocaleString("en-US", {
-      timeZone: "America/New_York",
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-    }) + " ET"
-  );
-}
 
 function Level({
   label,

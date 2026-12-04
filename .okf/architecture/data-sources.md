@@ -3,13 +3,13 @@ type: Data Sources
 title: Data sources
 description: Prices and news currently in use, plus sources that are deferred or not used
 tags: [architecture, data]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-18T05:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-04T07:00:00Z }
 ---
 
 | Source | Status | Notes |
 |---|---|---|
 | yfinance prices | in use (decided 2026-11-01: free, no paid feed) | daily closes only, **not real-time and not a 15-min feed** · UI says so · 2 years · the S&P 500 list comes from Wikipedia (no API key) and is stored in the DB · simulated position entry/close fetches the latest daily bar on demand |
-| Yahoo quotes (`/api/quotes`) | in use, unofficial | latest 1-min bar via yfinance, cached 60 s · UI labels it "delayed, usually about 15 minutes" and shows the real quote time · the 15-min figure is Yahoo's usual delay, **not verified by us** |
+| Yahoo quotes (`/api/quotes`) | in use, unofficial | latest 1-min bar via yfinance, cached 60 s per ticker set · shown on home cards and, re-read every minute while the tab is visible, on the stock page (`DelayedQuote.tsx`; the chart and the large price stay daily closes) · UI labels it "delayed, usually about 15 minutes" and shows the real quote time · the 15-min figure is Yahoo's usual delay, **not verified by us** |
 | TradingView | link only | the ticker opens tradingview.com (their own live data) · see [TradingView chart link](/decisions/tradingview-chart-link.md) |
 | Yahoo Finance news (`yf.Search`, replaced Google News RSS 2026-11-17) | in use | unofficial, no key · recent headlines only (we keep the last 7 days) · tagged with `relatedTickers` · an `&` in the query returns nothing, so it is stripped · `Ticker.get_news()` raised "Yahoo is down" in a test while `Search` worked · run `pipeline.news` manually |
 | SEC EDGAR | not used (removed from the AI step 2026-11-24) | company facts API needs `SEC_EDGAR_USER_AGENT` with a contact email (never given) |
