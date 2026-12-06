@@ -1,0 +1,183 @@
+{
+  "experiment": "Random Forest regression on earnings event table",
+  "paper_reference": "Adapted from the repository replication of Joshi et al. (2016): Random Forest, 100 trees, fixed random seed; this is tabular data, not the paper's news-text pipeline.",
+  "input": {
+    "filename": "earnings_table.csv (user-provided)",
+    "rows": 6137,
+    "tickers": 311,
+    "event_date_min": "2021-09-21",
+    "event_date_max": "2026-12-01",
+    "duplicate_ticker_event_dates": 0
+  },
+  "task": {
+    "type": "regression",
+    "target": "answer_return_pct",
+    "target_units": "percent, as named in the input; exact return horizon/label construction not supplied",
+    "features": [
+      "ret_5d",
+      "ret_20d",
+      "ret_60d",
+      "ret_126d",
+      "above_sma50",
+      "above_sma200",
+      "atr_pct",
+      "vol_ratio",
+      "dollar_vol",
+      "eps_estimate",
+      "prev_surprise_pct",
+      "avg_surprise_pct_4"
+    ],
+    "excluded_columns": [
+      "ticker",
+      "event_date",
+      "buy_date",
+      "answer_return_pct"
+    ]
+  },
+  "split": {
+    "strategy": "chronological by event_date; no random row split",
+    "train": {
+      "years": "2021-2024",
+      "rows": 3679
+    },
+    "validation": {
+      "year": 2025,
+      "rows": 1238
+    },
+    "test": {
+      "year": 2026,
+      "rows": 1220
+    },
+    "final_fit": {
+      "years": "2021-2025",
+      "rows": 4917
+    }
+  },
+  "selection": {
+    "criterion": "lowest validation RMSE",
+    "candidates": [
+      {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "validation_rmse": 6.817735596528308,
+        "validation_mae": 5.0331711581121,
+        "validation_r2": -0.026993825944700678
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "validation_rmse": 6.764699307962851,
+        "validation_mae": 4.983107550451501,
+        "validation_r2": -0.011077666511393858
+      },
+      {
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "validation_rmse": 6.8063002556450405,
+        "validation_mae": 5.009810139328418,
+        "validation_r2": -0.023551575880019326
+      },
+      {
+        "max_depth": 20,
+        "min_samples_leaf": 20,
+        "validation_rmse": 6.764527589285652,
+        "validation_mae": 4.983108195909761,
+        "validation_r2": -0.011026335710749624
+      }
+    ],
+    "selected": {
+      "max_depth": 20,
+      "min_samples_leaf": 20,
+      "validation_rmse": 6.764527589285652,
+      "validation_mae": 4.983108195909761,
+      "validation_r2": -0.011026335710749624
+    }
+  },
+  "model": {
+    "class": "sklearn.ensemble.RandomForestRegressor",
+    "n_estimators": 100,
+    "random_state": 0,
+    "max_depth": 20,
+    "min_samples_leaf": 20,
+    "n_jobs": -1,
+    "sklearn_version": "1.9.1"
+  },
+  "test_metrics": {
+    "mae": 5.322639210468154,
+    "rmse": 7.272204701066559,
+    "r2": -0.044964336123336945,
+    "median_absolute_error": 4.03569020990528,
+    "directional_accuracy": 0.5344262295081967,
+    "predicted_positive_rate": 0.6254098360655738
+  },
+  "test_mean_baseline_metrics": {
+    "mae": 5.244197763549206,
+    "rmse": 7.142314717418298,
+    "r2": -0.007969159248318869,
+    "median_absolute_error": 3.988377071964316,
+    "directional_accuracy": 0.5565573770491803,
+    "predicted_positive_rate": 1.0
+  },
+  "target_summary": {
+    "test_mean": 0.9882911241086378,
+    "test_positive_rate": 0.5565573770491803,
+    "test_min": -27.78145359751608,
+    "test_max": 45.04501408133119
+  },
+  "top_feature_importances": [
+    {
+      "feature": "atr_pct",
+      "importance": 0.16324594570832346
+    },
+    {
+      "feature": "ret_126d",
+      "importance": 0.09982032596069233
+    },
+    {
+      "feature": "dollar_vol",
+      "importance": 0.08399511708744835
+    },
+    {
+      "feature": "ret_60d",
+      "importance": 0.0791295478760953
+    },
+    {
+      "feature": "above_sma50",
+      "importance": 0.0790825407482538
+    },
+    {
+      "feature": "ret_20d",
+      "importance": 0.07879171726541014
+    },
+    {
+      "feature": "eps_estimate",
+      "importance": 0.07476451855857054
+    },
+    {
+      "feature": "ret_5d",
+      "importance": 0.07390198378535445
+    },
+    {
+      "feature": "vol_ratio",
+      "importance": 0.07035820254647522
+    },
+    {
+      "feature": "prev_surprise_pct",
+      "importance": 0.06714254158255913
+    },
+    {
+      "feature": "avg_surprise_pct_4",
+      "importance": 0.0650227138003105
+    },
+    {
+      "feature": "above_sma200",
+      "importance": 0.06474484508050701
+    }
+  ],
+  "limitations": [
+    "Coverage is 311 tickers from the supplied file, not all 503 S&P 500 constituents.",
+    "The meaning and forward horizon of answer_return_pct were not documented in the supplied CSV, so the score is only against that column as provided.",
+    "Point-in-time availability of each feature was not independently audited; any feature recorded after buy_date could leak future information.",
+    "This is an exploratory holdout result, not evidence of a deployable trading edge; no fees, slippage, or portfolio construction are modeled."
+  ]
+}

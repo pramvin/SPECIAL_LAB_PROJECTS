@@ -1,9 +1,9 @@
 ---
 type: Experiment Results
-title: Laya / FinBERT / LLM experiments
-description: Numbers from Kaggle T4 runs on 2026-10-16 to 10-19 (single runs, no CI, no human labels on our own headlines)
+title: Model experiment results
+description: Measured outcomes and limitations for model and market-signal experiments
 tags: [evaluation]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-06T11:00:00Z }
+generated: { by: copilot-sdk/ai-assistant, at: 2026-12-06T23:00:00+08:00 }
 ---
 
 # A: Public dataset
@@ -83,3 +83,11 @@ Follow-up: [Verification layer](/project/verification-layer.md)
 | Top decile predicted → actual | 0.458 → 0.456 (base 0.201) |
 
 The model beats the volatility rule by only ~0.01 AUC: the signal is "volatile stocks stay volatile". Calibration is good across all ten groups (lowest groups slightly over-predict: 0.113 → 0.096). A first run with sklearn 1.6.1 gave the same numbers (AUC 0.6737) and was replaced to match the backend's sklearn. No news features, no direction.
+
+# J: Earnings return regression (2026-12-06, user-provided table)
+
+Random Forest regression on 6,137 earnings events across 311 tickers from `earnings_table.csv`. The target was `answer_return_pct`; inputs were the 12 numeric price/volatility/EPS features. Ticker and date columns were excluded. Chronological split: train 2021–2024 (3,679 rows), tune on 2025 (1,238), refit on 2021–2025 (4,917), test on 2026 (1,220). Adapted the repository's Joshi et al. (2016) Random Forest setup (100 trees, seed 0) to this tabular regression task; searched `max_depth` {none, 20} and `min_samples_leaf` {5, 20}, selecting by 2025 RMSE.
+
+Test: MAE **5.323 percentage points**, RMSE **7.272**, R² **−0.045**, directional accuracy **53.4%**. The training-mean baseline did better: MAE 5.244, RMSE 7.142, R² −0.008; always-positive direction accuracy was 55.7%. This model did not beat the simple baseline on the 2026 holdout. Top impurity importances were `atr_pct` (0.163), `ret_126d` (0.100), `dollar_vol` (0.084), `ret_60d` (0.079), and `above_sma50` (0.079); these are not causal explanations.
+
+Limitations: the CSV does not define the return horizon/label construction for `answer_return_pct`, nor was point-in-time availability of features audited, so leakage cannot be ruled out. Coverage is 311 tickers, not the full 503-stock S&P 500. Exploratory result only; not a deployable trading edge. Saved model: [earnings_random_forest.joblib](../../Backend/experiments/earnings_rf_2026-12-06/earnings_random_forest.joblib) · full metrics/configuration: [earnings_random_forest_results.json](../../Backend/experiments/earnings_rf_2026-12-06/earnings_random_forest_results.json).
