@@ -51,7 +51,7 @@ export function SocialBox({ block }: { block: SocialRead }) {
               <span
                 key={source}
                 title={`Status: ${info.status}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-surface-container-high bg-surface-container-low px-3 py-1 font-body-sm text-[12px] text-on-surface-variant"
+                className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface-section px-3 py-1 font-body-sm text-[12px] text-on-surface-variant"
               >
                 {SOURCE_LABEL[source] ?? source}
                 <span className="font-semibold text-on-surface">
@@ -64,13 +64,13 @@ export function SocialBox({ block }: { block: SocialRead }) {
           </div>
 
           {block.summary && (
-            <p className="mt-3 font-body-md text-body-md text-on-surface">
+            <p className="mt-3 font-body text-body-md text-on-surface">
               {block.summary}
             </p>
           )}
 
           {items.length === 0 ? (
-            <p className="mt-3 font-body-md text-body-md text-on-surface-variant">
+            <p className="mt-3 font-body text-body-md text-on-surface-variant">
               No posts were returned for this stock.
             </p>
           ) : (
@@ -80,18 +80,18 @@ export function SocialBox({ block }: { block: SocialRead }) {
                   key={`${item.source}-${i}`}
                   className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <span className="flex flex-wrap items-center gap-2 font-body-sm text-body-sm text-on-surface">
+                  <span className="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface">
                     <SentimentBadge sentiment={item.sentiment} />
                     <span className="min-w-0">{item.text}</span>
                   </span>
-                  <span className="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+                  <span className="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
                     {SOURCE_LABEL[item.source] ?? item.source}
                     {item.url && (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 font-medium text-tertiary-accent hover:underline"
+                        className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline"
                       >
                         Open
                         <Icon name="open_in_new" className="text-[13px]" />
@@ -104,7 +104,7 @@ export function SocialBox({ block }: { block: SocialRead }) {
           )}
 
           {block.items.length > MAX_ITEMS && (
-            <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant">
+            <p className="mt-2 font-body text-body-sm text-on-surface-variant">
               Showing {MAX_ITEMS} of {block.items.length} posts.
             </p>
           )}

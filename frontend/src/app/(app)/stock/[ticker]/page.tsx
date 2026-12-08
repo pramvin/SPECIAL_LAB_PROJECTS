@@ -11,7 +11,7 @@ function BackLink() {
   return (
     <Link
       href="/"
-      className="inline-flex w-fit items-center gap-1 font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface"
+      className="inline-flex w-fit items-center gap-1 font-body text-body-sm font-medium text-on-surface-variant hover:text-on-surface"
     >
       <Icon name="arrow_back" className="text-[16px]" />
       All ideas
@@ -21,15 +21,12 @@ function BackLink() {
 
 export default async function StockPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ ticker: string }>;
-  searchParams: Promise<{ h?: string }>;
 }) {
   const { ticker: raw } = await params;
-  const { h } = await searchParams;
   const ticker = raw.trim().toUpperCase();
-  const horizon: Horizon = h === "1m" || h === "3m" ? h : "1w";
+  const horizon: Horizon = "1w";
   const prices = ticker ? await getPrices(ticker, 60) : null;
 
   if (!prices) {
@@ -38,7 +35,7 @@ export default async function StockPage({
         <BackLink />
         <Card as="section">
           <CardHeader title="Could not load this stock" icon="error" />
-          <p className="mt-4 font-body-md text-body-md text-on-surface">
+          <p className="mt-4 font-body text-body-md text-on-surface">
             We could not load prices for {ticker || "this ticker"}. It may not
             be in our list, or the backend is offline.
           </p>
@@ -58,7 +55,6 @@ export default async function StockPage({
         change={prices.change}
         changePct={prices.change_pct}
         asOf={lastBar?.date ?? null}
-        horizon={horizon}
       />
       <PriceChart ticker={prices.ticker} bars={prices.bars} />
       <StockDetail

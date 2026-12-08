@@ -48,3 +48,16 @@ export function progressPct(current: number, target: number): number {
   if (target <= 0) return 0;
   return Math.max(0, Math.min(100, (current / target) * 100));
 }
+
+/** Timestamp of a market quote, shown in New York time. */
+export function quoteTime(iso: string) {
+  return (
+    new Date(iso).toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }) + " ET"
+  );
+}

@@ -12,17 +12,12 @@ import { SocialBox } from "./SocialBox";
 const POLL_MS = 3_000;
 const TIMEOUT_MS = 5 * 60_000;
 
-const HORIZON_NAME: Record<Exclude<Horizon, "1w">, string> = {
-  "1m": "1-month",
-  "3m": "3-month",
-};
-
 function RetryButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="mt-4 w-fit rounded-xl bg-on-surface px-5 py-2.5 font-body-sm text-body-sm font-semibold text-white"
+      className="mt-4 w-fit rounded-xl bg-on-surface px-5 py-2.5 font-body text-body-sm font-semibold text-white"
     >
       Try again
     </button>
@@ -41,7 +36,7 @@ function Failure({
   return (
     <Card as="section">
       <CardHeader title={title} icon="error" />
-      <p className="mt-4 font-body-md text-body-md text-on-surface">{message}</p>
+      <p className="mt-4 font-body text-body-md text-on-surface">{message}</p>
       <RetryButton onClick={onRetry} />
     </Card>
   );
@@ -52,32 +47,16 @@ function Skeleton() {
     <Card as="section">
       <div aria-busy="true" className="flex flex-col gap-3">
         <div className="h-5 w-1/3 animate-pulse rounded-full bg-surface-container-high" />
-        <div className="h-3.5 w-full animate-pulse rounded-full bg-surface-container-low" />
-        <div className="h-3.5 w-5/6 animate-pulse rounded-full bg-surface-container-low" />
-        <div className="h-3.5 w-2/3 animate-pulse rounded-full bg-surface-container-low" />
+        <div className="h-3.5 w-full animate-pulse rounded-full bg-surface-section" />
+        <div className="h-3.5 w-5/6 animate-pulse rounded-full bg-surface-section" />
+        <div className="h-3.5 w-2/3 animate-pulse rounded-full bg-surface-section" />
       </div>
       <p
         aria-live="polite"
-        className="mt-5 font-body-md text-body-md text-on-surface-variant"
+        className="mt-5 font-body text-body-md text-on-surface-variant"
       >
         Analyzing this week&rsquo;s news, chart and social posts. This takes a
         minute or two.
-      </p>
-    </Card>
-  );
-}
-
-function ComingSoon({ horizon }: { horizon: Exclude<Horizon, "1w"> }) {
-  return (
-    <Card as="section">
-      <CardHeader
-        title="Coming soon"
-        icon="schedule"
-        subtitle={`The ${HORIZON_NAME[horizon]} analysis is not available yet.`}
-      />
-      <p className="mt-4 font-body-md text-body-md text-on-surface-variant">
-        Only the 1-week analysis works for now. Open the 1 week tab to analyze
-        this stock.
       </p>
     </Card>
   );
@@ -95,14 +74,12 @@ export function StockDetail({
   ticker: string;
   horizon: Horizon;
 }) {
-  const active = horizon === "1w";
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
   const [timedOut, setTimedOut] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (!active) return;
     let stopped = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const startedAt = Date.now();
@@ -145,7 +122,7 @@ export function StockDetail({
       stopped = true;
       if (timer) clearTimeout(timer);
     };
-  }, [ticker, horizon, active, attempt]);
+  }, [ticker, horizon, attempt]);
 
   const retry = () => {
     setAnalysis(null);
@@ -153,8 +130,6 @@ export function StockDetail({
     setTimedOut(false);
     setAttempt((n) => n + 1);
   };
-
-  if (!active) return <ComingSoon horizon={horizon} />;
 
   if (requestError) {
     return (
@@ -202,7 +177,7 @@ export function StockDetail({
   return (
     <div className="flex flex-col gap-5">
       {analysis.status === "partial" && (
-        <p className="font-body-sm text-body-sm text-on-surface-variant">
+        <p className="font-body text-body-sm text-on-surface-variant">
           Some parts could not be loaded. What is available is shown below.
         </p>
       )}

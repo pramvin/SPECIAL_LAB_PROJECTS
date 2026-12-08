@@ -679,14 +679,17 @@ def quotes(tickers: str, session: str | None = Cookie(default=None)):
     for t in wanted:
         sym = t.replace(".", "-")
         try:
-            df = (raw[sym] if len(wanted) > 1 else raw).dropna(how="all")
+            # yfinance 1.x puts the ticker level on the columns even for a single ticker.
+            df = (raw[sym] if raw.columns.nlevels > 1 else raw).dropna(subset=["Close"])
         except KeyError:
             continue
         if not df.empty:
             out[t] = {"price": round(float(df["Close"].iloc[-1]), 2), "quote_time": df.index[-1].isoformat()}
     result = {"quotes": out, "source": "Yahoo Finance"}
-    _quote_cache.clear()
-    _quote_cache[key] = (time.time(), result)
+    now = time.time()
+    for old in [k for k, (at, _) in list(_quote_cache.items()) if now - at >= 60]:
+        _quote_cache.pop(old, None)  # keep other fresh keys: home page and stock pages poll different sets
+    _quote_cache[key] = (now, result)
     return result
 
 

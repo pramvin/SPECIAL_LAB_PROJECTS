@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade ideas — PlanWise AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0071e3',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0077ed',
+        'primary-container': '#ecf0ff',
+        'on-primary-container': '#00458f',
+        'surface': '#ffffff',
+        'on-surface': '#1d1d1f',
+        'surface-section': '#f5f5f7',
+        'on-surface-variant': '#6e6e73',
+        'muted': '#86868b',
+        'outline': '#d2d2d7',
+        'positive': '#1d8f4e',
+        'positive-container': '#eaf7ef',
+        'on-positive-container': '#146c3a',
+        'negative': '#d70015',
+        'warning': '#fff1f0',
+        'on-warning': '#b42318',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Sticky Desktop Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg h-[60px] flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-8 h-8 rounded-sm bg-on-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="7.5" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="2.5 2.5"></circle>
+            <path d="M5 12.5L8.5 9L11.2 11.2L15 6.8" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">PlanWise AI</span>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-0.5">
+        <a href="#trade-ideas" aria-current="page" class="px-3 py-2 rounded-full bg-surface-section text-on-surface font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Trade ideas</a>
+        <a href="#goals" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Goals</a>
+        <a href="#watchlist" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Watchlist</a>
+        <a href="#paper-trading" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Paper Trading</a>
+        <a href="#assistant" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Plan &amp; Assistant</a>
+        <a href="#settings" class="px-3 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-section/60 font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Settings &amp; Privacy</a>
+      </nav>
+
+      <!-- Right Utility Area -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-section border border-outline">
+          <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">$1,000.00 · +0.0% · 0 open</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Simulated</span>
+        </div>
+        <button type="button" class="px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Log out</button>
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0" aria-label="Account avatar">MK</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-lg py-section flex flex-col gap-section">
+
+    <!-- Quiet Data Status + Hero -->
+    <section class="flex flex-col gap-gutter-lg">
+      <!-- Quiet Data Status Line -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-on-surface-variant font-body text-body-sm tabular-nums">
+          <span data-design-text-token="body-sm">Dec 3, 2026 · 06:42 AM PT</span>
+          <span class="text-outline" aria-hidden="true">|</span>
+          <span data-design-text-token="body-sm">News updated 06:30 AM</span>
+          <span class="text-outline" aria-hidden="true">|</span>
+          <span data-design-text-token="body-sm">Sentiment updated 06:35 AM</span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-section text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Example Data</span>
+        </div>
+        <!-- COMPONENT: button-tertiary -->
+        <button id="refresh-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 rounded-full text-primary hover:bg-primary-container/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Refresh</span>
+        </button>
+      </div>
+
+      <!-- Hero Header + Segmented Control -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pt-2">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Trade ideas</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            S&amp;P 500 stocks, ranked for your holding period and risk profile. Open a ticker for the news, chart, and AI reading.
+          </p>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="shrink-0">
+          <div role="tablist" aria-label="Holding period" class="inline-flex flex-wrap items-center p-1 rounded-full bg-surface-section border border-outline gap-1">
+            <button role="tab" type="button" data-horizon="1w" aria-selected="true" class="horizon-tab min-h-[40px] px-4 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">1 week</span>
+            </button>
+            <button role="tab" type="button" data-horizon="1m" aria-selected="false" class="horizon-tab min-h-[40px] px-4 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">1 month</span>
+            </button>
+            <button role="tab" type="button" disabled aria-selected="false" class="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full text-on-surface-variant cursor-not-allowed">
+              <span class="font-label text-label-md" data-design-text-token="label-md">3 months</span>
+              <span class="font-label text-label-sm text-on-surface-variant bg-surface px-2 py-0.5 rounded-full border border-outline" data-design-text-token="label-sm">Coming soon</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranked Idea Cards -->
+    <section aria-labelledby="ideas-heading" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="ideas-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Top ranked for 1 week</h2>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Moderate risk profile · Information Technology preferred</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-lg">
+
+        <!-- Idea Card #1: NVDA -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-xl p-6 md:p-8 flex flex-col gap-6">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-mono-xs text-on-surface-variant px-2.5 py-1 rounded-full bg-surface-section tabular-nums" data-design-text-token="mono-xs">#1</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">NVDA · NVIDIA Corp.</h3>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">BUY</span>
+                  </span>
+                  <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Your sector</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Information Technology · Semiconductors</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Model score</div>
+                <div class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">86<span class="text-body-sm text-on-surface-variant font-body"> / 100</span></div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Paper trade</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Metrics 4-Column Row -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-outline">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Entry (last close)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$138.25</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stop</span>
+              <span class="font-title text-title-md text-negative tabular-nums" data-design-text-token="title-md">$134.93</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target</span>
+              <span class="font-title text-title-md text-on-positive-container tabular-nums" data-design-text-token="title-md">$144.89</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Position size (Simulated)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$250.00 (25%)</span>
+            </div>
+          </div>
+
+          <!-- Plain-language Risk & Big-Move Summary -->
+          <div class="flex flex-col gap-2">
+            <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+              +4.8% upside to target vs. -2.4% stop distance ($6.00 estimated loss at stop on a $250.00 paper position).
+            </p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Big-move chance: Historically moves ±4% or more in a single week about 1 in 3 weeks—wider than the S&amp;P 500 average.
+            </p>
+          </div>
+
+          <!-- Collapsed Disclosure: Why this stock and the news -->
+          <div class="border-t border-outline pt-4">
+            <button type="button" aria-expanded="false" aria-controls="disclosure-nvda" class="disclosure-toggle w-full flex items-center justify-between gap-4 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Why this stock and the news</span>
+              <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="disclosure-nvda" class="hidden pt-5 flex flex-col gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2.5">
+                  <h4 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Key reasons</h4>
+                  <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant list-disc pl-5">
+                    <li>Consistent data-center demand revisions across recent supplier commentary.</li>
+                    <li>Trading above its 20-day moving average with steady volume.</li>
+                    <li>2:1 reward-to-stop ratio fits your 1-week moderate risk setting.</li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">AI reading</h4>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-section text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">AI · Not validated</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Near-term sentiment leans constructive following cloud capex updates, though high valuation sensitivity means earnings-adjacent headlines can reverse momentum quickly.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">News mood (last 7 days)</h4>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">5 Positive · 2 Neutral · 1 Negative</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-section overflow-hidden flex">
+                  <div class="bg-positive h-full w-[62.5%]"></div>
+                  <div class="bg-outline h-full w-[25%]"></div>
+                  <div class="bg-negative h-full w-[12.5%]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Idea Card #2: MSFT -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-xl p-6 md:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-mono-xs text-on-surface-variant px-2.5 py-1 rounded-full bg-surface-section tabular-nums" data-design-text-token="mono-xs">#2</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">MSFT · Microsoft Corp.</h3>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">BUY</span>
+                  </span>
+                  <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Your sector</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Information Technology · Software</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Model score</div>
+                <div class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">81<span class="text-body-sm text-on-surface-variant font-body"> / 100</span></div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-surface-section text-on-surface hover:bg-outline/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Paper trade</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-outline">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Entry (last close)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$423.10</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stop</span>
+              <span class="font-title text-title-md text-negative tabular-nums" data-design-text-token="title-md">$415.48</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target</span>
+              <span class="font-title text-title-md text-on-positive-container tabular-nums" data-design-text-token="title-md">$437.48</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Position size (Simulated)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$200.00 (20%)</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+              +3.4% upside to target vs. -1.8% stop distance ($3.60 estimated loss at stop on a $200.00 paper position).
+            </p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Big-move chance: Typically moves ±2.5% or more in a week about 1 in 4 weeks—near the S&amp;P 500 large-cap norm.
+            </p>
+          </div>
+
+          <div class="border-t border-outline pt-4">
+            <button type="button" aria-expanded="false" aria-controls="disclosure-msft" class="disclosure-toggle w-full flex items-center justify-between gap-4 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Why this stock and the news</span>
+              <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="disclosure-msft" class="hidden pt-5 flex flex-col gap-4">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Enterprise seat expansion remains steady; AI reading (<span class="text-on-surface font-medium">AI · Not validated</span>) notes balanced risk-reward ahead of next month&#39;s cloud usage update.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Idea Card #3: LLY -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-xl p-6 md:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-mono-xs text-on-surface-variant px-2.5 py-1 rounded-full bg-surface-section tabular-nums" data-design-text-token="mono-xs">#3</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">LLY · Eli Lilly and Co.</h3>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">BUY</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Health Care · Pharmaceuticals</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Model score</div>
+                <div class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">77<span class="text-body-sm text-on-surface-variant font-body"> / 100</span></div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-surface-section text-on-surface hover:bg-outline/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Paper trade</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-outline">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Entry (last close)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$794.60</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stop</span>
+              <span class="font-title text-title-md text-negative tabular-nums" data-design-text-token="title-md">$777.12</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target</span>
+              <span class="font-title text-title-md text-on-positive-container tabular-nums" data-design-text-token="title-md">$827.18</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Position size (Simulated)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$150.00 (15%)</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+              +4.1% upside to target vs. -2.2% stop distance ($3.30 estimated loss at stop on a $150.00 paper position).
+            </p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Big-move chance: Historically moves ±3.5% or more in a week about 1 in 4 weeks—event-sensitive around clinical updates.
+            </p>
+          </div>
+
+          <div class="border-t border-outline pt-4">
+            <button type="button" aria-expanded="false" aria-controls="disclosure-lly" class="disclosure-toggle w-full flex items-center justify-between gap-4 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Why this stock and the news</span>
+              <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="disclosure-lly" class="hidden pt-5 flex flex-col gap-4">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Supply capacity updates improved sentiment; AI reading (<span class="text-on-surface font-medium">AI · Not validated</span>) flags regulatory headlines as the primary short-term driver.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section aria-labelledby="news-heading" class="bg-surface-section rounded-xl p-6 md:p-8 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="news-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Latest news</h2>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Example Data</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Prices shown are the last daily close, not an intraday reaction to the headline.
+        </p>
+      </div>
+
+      <div class="bg-surface rounded-lg border border-outline divide-y divide-outline">
+        <!-- News Row 1 -->
+        <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm" data-design-text-token="label-sm">Positive</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reuters · 42m ago</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Hyperscaler server budgets point to steady Q1 accelerator shipments</h3>
+          </div>
+          <div class="flex items-center justify-between md:justify-end gap-6 shrink-0">
+            <div class="text-left md:text-right tabular-nums">
+              <div class="font-label text-label-md text-on-surface" data-design-text-token="label-md">NVDA · $138.25</div>
+              <div class="font-body text-body-sm text-on-positive-container" data-design-text-token="body-sm">+1.84%</div>
+            </div>
+            <a href="#source-1" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full text-primary hover:bg-primary-container/60 font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+              Source
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- News Row 2 -->
+        <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-section text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Neutral</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bloomberg · 2h ago</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Enterprise software renewals hold steady as IT buyers review annual AI seat tiers</h3>
+          </div>
+          <div class="flex items-center justify-between md:justify-end gap-6 shrink-0">
+            <div class="text-left md:text-right tabular-nums">
+              <div class="font-label text-label-md text-on-surface" data-design-text-token="label-md">MSFT · $423.10</div>
+              <div class="font-body text-body-sm text-on-positive-container" data-design-text-token="body-sm">+0.62%</div>
+            </div>
+            <a href="#source-2" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full text-primary hover:bg-primary-container/60 font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+              Source
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- News Row 3 -->
+        <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm" data-design-text-token="label-sm">Negative</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">WSJ · 4h ago</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Retail margin pressures linger as discretionary basket sizes soften into winter</h3>
+          </div>
+          <div class="flex items-center justify-between md:justify-end gap-6 shrink-0">
+            <div class="text-left md:text-right tabular-nums">
+              <div class="font-label text-label-md text-on-surface" data-design-text-token="label-md">COST · $918.40</div>
+              <div class="font-body text-body-sm text-negative" data-design-text-token="body-sm">-0.94%</div>
+            </div>
+            <a href="#source-3" class="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full text-primary hover:bg-primary-container/60 font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+              Source
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quiet Global Footer -->
+  <footer class="border-t border-outline bg-surface">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-6 flex flex-wrap items-center justify-between gap-4 text-on-surface-variant font-body text-body-sm">
+      <p data-design-text-token="body-sm">Simulated trading only. Not investment advice. No real orders or money are moved.</p>
+      <p data-design-text-token="body-sm">PlanWise AI · Consumer Finance Prototype</p>
+    </div>
+  </footer>
+
+  <script>
+    // Segmented control interaction
+    document.querySelectorAll('.horizon-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.disabled) return;
+        document.querySelectorAll('.horizon-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-surface', 'text-on-surface', 'border', 'border-outline');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-surface', 'text-on-surface', 'border', 'border-outline');
+        tab.classList.remove('text-on-surface-variant');
+        const heading = document.getElementById('ideas-heading');
+        if (heading) {
+          heading.textContent = tab.dataset.horizon === '1m' ? 'Top ranked for 1 month' : 'Top ranked for 1 week';
+        }
+      });
+    });
+
+    // Disclosure toggles
+    document.querySelectorAll('.disclosure-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('aria-controls');
+        const panel = document.getElementById(targetId);
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        if (panel) panel.classList.toggle('hidden');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  </script>
+
+
+</body></html>

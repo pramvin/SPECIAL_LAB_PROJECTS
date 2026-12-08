@@ -29,7 +29,7 @@ export function PriceChart({
     return (
       <Card>
         <CardHeader title="Price" icon="show_chart" />
-        <p className="mt-6 font-body-md text-body-md text-on-surface-variant">
+        <p className="mt-6 font-body text-body-md text-on-surface-variant">
           Not enough price history to draw a chart yet.
         </p>
       </Card>

@@ -4,25 +4,25 @@ import { MobileBottomNav } from "./MobileBottomNav";
 /**
  * Responsive application shell.
  * Desktop: slim sticky top navigation + centered content.
- * Mobile: the same top bar plus a translucent bottom tab bar.
+ * Mobile: the same top bar plus a fixed bottom tab bar.
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="flex min-h-screen flex-col bg-surface">
       <DesktopHeader />
-      <main className="scrollbar-quiet pb-24 pt-6 md:pt-10 lg:pb-16">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-section-mobile px-5 sm:px-6 lg:gap-section lg:px-8">
+      <main className="scrollbar-quiet flex-1 pb-28 pt-8 lg:pb-16 lg:pt-12">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 lg:gap-12 lg:px-6">
           {children}
         </div>
       </main>
-      <footer className="border-t border-surface-container-high bg-background">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-5 py-8 pb-24 font-body-sm text-body-sm text-on-surface-variant sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:pb-8">
+      <footer className="border-t border-outline bg-surface">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-5 py-6 pb-28 font-body text-body-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between lg:px-6 lg:pb-6">
           <p>
-            PlanWise AI is a prototype using example and delayed market data.
-            It is not investment advice and nothing here is guaranteed.
+            Simulated trading only. Not investment advice. No real orders or
+            money are moved.
           </p>
-          <p className="shrink-0 text-on-surface-variant/70">
-            Not investment advice · Not backtested
+          <p className="shrink-0 text-on-surface-variant">
+            PlanWise AI · Consumer finance prototype
           </p>
         </div>
       </footer>
