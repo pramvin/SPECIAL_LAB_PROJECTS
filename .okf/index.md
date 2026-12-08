@@ -20,7 +20,7 @@ okf_version: "0.2"
 * [Hourly news routine](/architecture/news-routine.md) - Scheduled job: archive headlines, score them, record price moves, refresh context data (draft)
 * [Market context data](/architecture/market-context-data.md) - Earnings calendar, intraday volume, S&P 500 membership changes: data only, not in any score (draft)
 * [Shadow Top 5 portfolios](/architecture/shadow-portfolios.md) - Eight recipes for picking a Top 5, logged daily and scored vs SPY with random controls (draft)
-* [News sentiment](/architecture/news-sentiment.md) - Local ML label for headlines (replaces Laya), training data, limits
+* [News sentiment](/architecture/news-sentiment.md) - Local ML label for headlines, training data, limits
 * [Wallet](/architecture/wallet.md) - Simulated $1,000 wallet, deposits, withdrawals, balance history
 * [Simulated trading](/architecture/trading.md) - Long/short positions, leverage, P/L, closed trades
 * [Financial idempotency](/architecture/idempotency.md) - SQLite request keys, atomic response storage, retries, and conflicts
@@ -37,9 +37,14 @@ okf_version: "0.2"
 # Runbooks
 
 * [Daily refresh](/runbooks/daily-refresh.md) - Start backend/frontend and run the pipeline in order
-* [Kaggle gateways](/runbooks/kaggle-gateways.md) - Start/stop the LLM gateway on Kaggle (Laya retired)
 
 # Experiments
 
-* [Results](/experiments/results.md) - Laya / FinBERT / LLM experiment results
+* [Results](/experiments/results.md) - Big-move model experiments (probability model, S&P 500 retrain)
 * [Direction prediction](/experiments/direction-prediction.md) - Every up/down test (news, chart, RSI/MACD); retired 2026-11-06
+* [Market mood](/experiments/market-regime.md) - Calm / volatile badge on the home page: rule, thresholds, how well it held up
+* [Chart features](/experiments/chart-features.md) - ROCKET and echo state network tests; the network now feeds the big-move chance
+* [Trading pipeline](/experiments/trading-pipeline.md) - No buy signal or bet size passes; only the weekly swing range is in the app
+* [Top 5 tests](/experiments/top5-tests.md) - The app's Top 5 vs SPY, longer holding, and a tuned momentum recipe that fails on older years
+* [Last experiment](/experiments/last-experiment.md) - Time-split models and four exit styles, all failed
+* [GEPA experiment](/experiments/gepa.md) - LLM learns lessons from outcomes; result, limits, how to rerun

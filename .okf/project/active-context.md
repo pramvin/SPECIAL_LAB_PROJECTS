@@ -3,10 +3,16 @@ type: Active Context
 title: Current focus
 description: Open problems, pending user decisions, and next steps (the most frequently updated file)
 tags: [active]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-24T10:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T10:07:51Z }
 ---
 
 **Focus:** direction (up/down) prediction is **retired** (user, 2026-11-06): no test beat "always up" or the shuffled control, see [Direction prediction](/experiments/direction-prediction.md). The app may claim only the **big-move chance** badge (chart-only, AUC 0.674 on 2023–2026) and stock matching, not "predicts up/down". **New front end (user, 2026-11-24), merged into the local `main` and polished on local branch `feat/click-analysis-polish`, nothing pushed:** the home page is ML only and 1 week only (1 month and 3 months show "Coming soon"; Top 5 per horizon, 3 newest headlines with sentiment pills, Buy/Sell, plus a Latest news box that refreshes Yahoo headlines on demand); opening a stock (1 week) starts three LLM analysts (chart, news, social) in parallel, stored in `stock_analysis` · the 12-agent review, quick review and hourly review job are deleted · see [AI agent review](/architecture/agent-review.md). Also pending: the 2-hour news refresh on GitHub (see Waiting on the user).
+
+**Market mood badge** (user, 2026-12-07): the home page shows "Market mood: Calm / Volatile" from SPY's 20-day volatility (descriptive only, not a direction, changes no ranking) · committed on `feat/risk-tools`, not pushed · see [Market mood](/experiments/market-regime.md).
+
+**Usual swing box** (user, 2026-12-07): the 1-week stock page shows how far the stock normally moves each way in 5 trading days (a range, not a target or direction) · committed on `feat/risk-tools`, not pushed · see [Trading pipeline](/experiments/trading-pipeline.md).
+
+**Buy signal, bet size and sell signal are dropped** (user, 2026-12-08): pipeline steps 3, 5 and 7 all failed, the 10% sell line was removed from Paper Trading, and the test scripts are not in the repo. Do not start more signal, sizing or exit tests unless asked. The old momentum forward record is still written in [Top 5 tests](/experiments/top5-tests.md) · results: [Trading pipeline](/experiments/trading-pipeline.md), [Last experiment](/experiments/last-experiment.md).
 
 **Hourly news routine** (2026-11-21, user): a macOS LaunchAgent runs `pipeline.collect_hourly` every hour against Neon (headlines, local sentiment, price reaction after each headline, earnings calendar, intraday volume of the curated stocks, shadow Top 5) · no AI step since 2026-11-24 · not committed or pushed (user said no) · runs only while the Mac is awake · see [Hourly news routine](/architecture/news-routine.md).
 
@@ -14,10 +20,9 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-24T10:00:00Z }
 
 The idea card no longer shows Stop, Target or Position (removed for every stock, 2026-11-21, because the ATR multipliers are unbacktested guesses); the paper-trade panel has no suggested amount and no "if stop/target hit" rows.
 
-No Kaggle session is running (stopped 2026-11-06); a draft notebook `faislol/notebook9b0675f2f8` remains on the user's Kaggle (not saved as a version).
-
 # Git status
 
+- The app's risk tools, the GEPA experiment, the Kaggle removal and these notes are committed on local branch `feat/risk-tools` (2026-12-08), not pushed · left uncommitted on purpose: `STEP3_SIGNAL.md`, `ADRIAN.md`, `.agents/`, `kaggle_upload/gepa_bundle.part_*`
 - origin/`main` = `7c87543` (PR #19) · the local `main` already holds the click analysis (three branches merged: `feat/click-analysis-engine`, `feat/live-news-api`, `feat/click-analysis-frontend`) and the follow-up work (backup LLM, gauge, disabled tabs, StockTwits text fix) is on local branch `feat/click-analysis-polish` · nothing pushed · worktrees `~/Desktop/planwise-wt/{a,b,c}` still exist for the three branches (can be removed) · Render deploys `main` automatically · Neon Postgres is live for data, Render still lacks `DATABASE_URL`
 - Render deploys `main` automatically. The first deploy after merging #13 and #15 failed (2026-11-22): the merge dropped `idempotency` from the imports in `app/main.py`, so the app crashed at startup with a `NameError`; #18 fixed it and the live service was not checked (the Render dashboard needs the user's login) · Neon Postgres is live for data, Render still lacks `DATABASE_URL`
 - Ask before committing or pushing (rule in `AGENTS.md`)
@@ -32,7 +37,9 @@ Done: `rank.py` stores every stock that passes the filters with `atr_pct` and `i
 
 # Big-move badge (in main via PR #5)
 
-Model = chance a stock's next-5-day move is in the day's top 20% vs the market, up **or down** (not direction). Features: 10 chart indicators only (news added ≈0) · code `Backend/pipeline/bigmove_features.py` (shared train/serve), `bigmove_train.py` (+ `.ipynb` for Kaggle import), `pipeline/bigmove.py` (serve) · model `Backend/models/bigmove_model.joblib` (sklearn **1.9.1**, same as `requirements.txt`; trained through 2021-12, calibrated 2022) · test 2023–2026-10: AUC 0.674 vs 0.663 for the trivial "high 20-day volatility" rule, shuffled control 0.53, top group predicted 45.8% / actual 45.6% (base 20.1%) → real and calibrated, but almost all of it is volatility · details in [Results](/experiments/results.md) section I.
+**Since 2026-12-07 (on `feat/risk-tools`, not pushed):** the model below gives the percentages and an echo state network helps decide which stock gets which one ([Chart features](/experiments/chart-features.md)). Stored `bigmove_p` values change only when `pipeline.rank` runs; `rank`, `news` and `sentiment` ran on the local DB on 2026-12-07; Neon has not been re-ranked. The shadow `bigmove` recipe will use the new number from that run on. A deploy uses it only after that branch is pushed and merged.
+
+Model = chance a stock's next-5-day move is in the day's top 20% vs the market, up **or down** (not direction). Features: 10 chart indicators only (news added ≈0) · code `Backend/pipeline/bigmove_features.py` (shared train/serve), `bigmove_train.py`, `pipeline/bigmove.py` (serve) · model `Backend/models/bigmove_model.joblib` (sklearn **1.9.1**, same as `requirements.txt`; trained through 2021-12, calibrated 2022) · test 2023–2026-10: AUC 0.674 vs 0.663 for the trivial "high 20-day volatility" rule, shuffled control 0.53, top group predicted 45.8% / actual 45.6% (base 20.1%) → real and calibrated, but almost all of it is volatility · details in [Results](/experiments/results.md) section B.
 Wired: `rank.py` writes `recommendations.bigmove_p` · `/api/recommendations` returns it only for `1w` · `IdeasView.tsx` shows "Big-move chance N% · typical 20%" with a not-a-direction note, hidden when null · `tests/test_bigmove.py` passes (17 tests with matching).
 Still to do: OpenCode left a silent `except` in `load_bundle` in `pipeline/bigmove.py` (a corrupt model file looks like "no model").
 
@@ -48,23 +55,23 @@ Still to do: OpenCode left a silent `except` in `load_bundle` in `pipeline/bigmo
 
 # Runtime status
 
-- `planwise.db` has prices (last close 2026-11-02) and 879 ranked recommendations (333 with a big-move %), no example rows · 744 older Google News headlines for only 12 tickers (`pipeline.news` ran 2026-11-01; since 2026-11-17 the source is Yahoo Finance and has only been run on a scratch copy), so most cards show no news · 530 headlines scored by the local sentiment model on 2026-11-06 · no `llm_analysis` table
+- Local `planwise.db` (2026-12-07): prices 2024-12-04 to 2026-12-03 for 500 tickers (no SPY) · real ranked recommendations (1w 317, 1m 262, 3m 262; the 12 sample rows are gone), `bigmove_p` on all 1w · 520 headlines · the earlier state is saved as `Backend/planwise.backup-before-esn-rank.db`
 - A bare `uvicorn` backend reads the local `planwise.db` (it does not load `Backend/.env`, checked 2026-11-21) · the 2026-11-24 browser check used a scratch DB and the `backend-click-test` style launch (not kept in the repo)
 - The web app reads Neon since 2026-11-21 (user: "read from Neon"): the backend on port 8000 runs from the launch config `backend-neon` in `.claude/launch.json` (loads `Backend/.env`; it reads and **writes** Neon: accounts, wallet, trades, watchlist, and local logins do not exist there) · `/api/data-status` shows the hourly job's data (2,139 headlines) · **only one backend may hold port 8000**: starting a plain `uvicorn` (local file) next to it puts the web back on the local data · viewed on a Neon test account 2026-11-21: Top 5 per horizon, ratings badges and the full review panel render
-- Neon (what the hourly job and `backend-neon` use) was refreshed on 2026-11-21: prices to 2026-11-20 and ranked recommendations 1w 215 / 1m 167 / 3m 167 (20 curated each, `bigmove_p` on all 1w) · re-ranked once more the same day to drop the stop/target sentence from the Reasons (no other change) · every served card on the three horizons of the user's account showed no stop/target text (checked in the user's Chrome) · the card's News column now shows live headlines (it was empty on every card) · two UI test accounts (`@example.test`) created on Neon on 2026-11-22 are still there · the local `planwise.db` file above was not changed
+- Neon (what the hourly job and `backend-neon` use) was refreshed on 2026-11-21: prices to 2026-11-20 and ranked recommendations 1w 215 / 1m 167 / 3m 167 (20 curated each, `bigmove_p` on all 1w) · re-ranked once more the same day to drop the stop/target sentence from the Reasons (no other change) · every served card on the three horizons of the user's account showed no stop/target text (checked in the user's Chrome) · the card's News column now shows live headlines (it was empty on every card) · two UI test accounts (`@example.test`) created on Neon on 2026-11-22 are still there
 - Cards show a delayed Yahoo quote (`/api/quotes`) only for real (non-example) ideas
 - The backend started from a tool session dies after 10 min → run it in the user's own terminal ([runbook](/runbooks/daily-refresh.md))
-- The Kaggle link from the last run is dead and the values in `Backend/.env` are stale (`LAYA_URL`/`LAYA_TOKEN` there are unused now) → **stop any lingering session** to save GPU
 
 # Waiting on the user
 
 1. Approve source tiers + corroboration rule (Proposal)
-2. PR #13 is merged; add the repo secret `DATABASE_URL` (Neon), then run the workflow once by hand (Actions → Run workflow) · it runs `pipeline.news` + `pipeline.sentiment` every 2 hours (cron, may lag 5–15 min, never run on GitHub yet) · prices are not refreshed by it (`pipeline.ingest` last ran for 2026-11-02) · also add `DATABASE_URL` on Render and reset the exposed Neon password
+2. PR #13 is merged; add the repo secret `DATABASE_URL` (Neon), then run the workflow once by hand (Actions → Run workflow) · it runs `pipeline.news` + `pipeline.sentiment` every 2 hours (cron, may lag 5–15 min, never run on GitHub yet) · prices are not refreshed by it · also add `DATABASE_URL` on Render and reset the exposed Neon password
 3. Want the per-stock questionnaire back in the UI? (the UI was removed)
 4. Real LLM runs: `Backend/.env` needs `AGENT_LLM_*` (qwen at `gateway.9arm.co`) and `AGENT_LLM_FALLBACK_*` (xAI `grok-4.3`) · the backup takes over on error or after 50 s of silence (user 2026-11-24) · `Backend/.env` does not exist on this machine now · the click analysis spends about 9k tokens per opened stock · real runs without `PLANWISE_DB` write to Neon and show on the live site (confirm first) · optional: `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET`
 5. Numeric confirmation layer: [Verification layer](/project/verification-layer.md)
 6. Matching: replace the guessed ATR volatility in `app/matching.py` with `bigmove_p` (the only validated signal, 1-week only)? The user was asked and has not answered "do it" or "not yet"
 7. Schedule `pipeline.ingest` + `pipeline.rank` against Neon daily? Done once by hand on 2026-11-21 (user OK): Neon prices to 2026-11-20, ranking as of 2026-11-20 replaced all recommendations (old rows backed up in the session scratchpad only). They are not in the hourly job and `rank` replaces every recommendation on each run, so the shadow tracker stops logging after 4 days unless they are run daily
+8. GEPA experiment ([results](/experiments/gepa.md)): on big moves the learned lessons only match the big-move tool alone · on direction they are a coin flip (test AUC 0.494, 2026-12-08) · a take-or-skip test on chart buy signals is running in the Kaggle editor session (started 2026-12-08): read its result before the session ends
 
 # Next
 
