@@ -1,11 +1,10 @@
 """Pipeline step 5 (light): score archived headlines with the local ML sentiment model.
 
-The model is a scikit-learn Pipeline (tf-idf + LinearSVC) trained on Kaggle with
-experiments/news_sentiment_train.py. It is NOT run on Kaggle at serving time and
-needs no gateway. Scores go to the existing `news_scores` table (one row per
+The model is a scikit-learn Pipeline (tf-idf + LinearSVC) trained with
+experiments/news_sentiment_train.py. It runs locally and needs no gateway. Scores go to the existing `news_scores` table (one row per
 headline per model); the LLM (`pipeline.llm`) is separate and unchanged.
 
-`kind` is written as "n/a" and `p_filler` as NULL, because the Laya event/filler
+`kind` is written as "n/a" and `p_filler` as NULL, because the event/filler
 question no longer exists. Scores are display-only.
 
 Run from Backend/ after news:  .venv/bin/python -m pipeline.sentiment [--all] [--limit N]
@@ -55,7 +54,7 @@ def load_bundle(path: str | None = None):
     if not os.path.isfile(p):
         raise SystemExit(
             f"Sentiment model not found: {p}\n"
-            "Train it on Kaggle with experiments/news_sentiment_train.py and copy "
+            "Train it with experiments/news_sentiment_train.py and copy "
             "news_sentiment_model.joblib into Backend/models/."
         )
     try:

@@ -12,7 +12,7 @@ Before starting any work in this repo (editing code, running commands, answering
 2. Open only the concepts relevant to the task, based on the list and `description` in `index.md`, for example:
    - changing the pipeline/scores → `/architecture/system-patterns.md`, `/architecture/scoring.md`
    - login/security → `/architecture/auth-security.md`
-   - running data/opening Kaggle → `/runbooks/`
+   - running data → `/runbooks/`
    - citing model results → `/experiments/results.md`
    - what is done/who does what → `/project/progress.md`, `/project/team.md`
 3. Do not load all of `.okf/`, and do not load the whole of `PIPELINE_SPEC.md` if a concept already answers the question
@@ -43,4 +43,4 @@ uv run .claude/skills/validate/scripts/okf_validate.py .okf --strict
 
 ## Quick facts
 
-Reply to the user in simple, short Thai · ask before committing/installing/downloading/setting up a scheduled job · the full rules are in `.okf/project/brief.md`
+Reply to the user in simple, short English · ask before committing/installing/downloading/setting up a scheduled job · the full rules are in `.okf/project/brief.md`

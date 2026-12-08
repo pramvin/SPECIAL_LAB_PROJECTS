@@ -61,8 +61,7 @@ cd Backend
 ```
 
 Sentiment labels appear only after the existing scoring step
-(`.venv/bin/python -m pipeline.analyze`) runs against the Kaggle Laya/LLM
-gateway. Until then the panel shows the real headlines with “not scored yet” —
+(`.venv/bin/python -m pipeline.sentiment`, a local model) runs. Until then the panel shows the real headlines with “not scored yet” —
 it never invents labels.
 
 ### 2. Frontend (Next.js)
