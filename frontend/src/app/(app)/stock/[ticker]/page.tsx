@@ -5,7 +5,8 @@ import { NoticeBanner } from "@/components/ui/NoticeBanner";
 import { PriceChart } from "@/components/stock/PriceChart";
 import { StockDetail } from "@/components/stock/StockDetail";
 import { StockHeader } from "@/components/stock/StockHeader";
-import { getPrices, type Horizon } from "@/lib/recommendations";
+import { SwingRange } from "@/components/stock/SwingRange";
+import { getPrices, getSwingRange, type Horizon } from "@/lib/recommendations";
 
 function BackLink() {
   return (
@@ -48,6 +49,7 @@ export default async function StockPage({
   }
 
   const lastBar = prices.bars[prices.bars.length - 1];
+  const swing = horizon === "1w" ? await getSwingRange(prices.ticker) : null;
 
   return (
     <div className="flex flex-col gap-6 lg:gap-8">
@@ -61,6 +63,7 @@ export default async function StockPage({
         horizon={horizon}
       />
       <PriceChart ticker={prices.ticker} bars={prices.bars} />
+      {swing && <SwingRange range={swing} />}
       <StockDetail
         key={`${prices.ticker}-${horizon}`}
         ticker={prices.ticker}

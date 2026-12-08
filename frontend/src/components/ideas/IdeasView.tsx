@@ -8,6 +8,7 @@ import { TradeRow, WatchButton } from "./CardActions";
 import { LatestNews } from "./LatestNews";
 import { SentimentBadge } from "./SentimentBadge";
 import { DataStatus as DataStatusBar } from "./DataStatus";
+import { MarketMood } from "./MarketMood";
 import type { Portfolio } from "@/lib/wallet";
 import {
   HORIZONS,
@@ -16,6 +17,7 @@ import {
   type Quote,
   type Recommendation,
   type DataStatus as DataStatusData,
+  type MarketRegime,
 } from "@/lib/recommendations";
 
 const usd = (n: number) =>
@@ -214,6 +216,7 @@ export function IdeasView({
   latestNews,
   quotes,
   dataStatus,
+  marketRegime,
   portfolio,
   watchlist,
 }: {
@@ -222,6 +225,7 @@ export function IdeasView({
   latestNews: LatestNewsData | null;
   quotes: Record<string, Quote>;
   dataStatus: DataStatusData | null;
+  marketRegime: MarketRegime | null;
   portfolio: Portfolio | null;
   watchlist: Set<string>;
 }) {
@@ -239,6 +243,7 @@ export function IdeasView({
             social read.
           </p>
         </div>
+        <MarketMood regime={marketRegime} />
         <nav
           aria-label="Holding period"
           className="flex flex-wrap items-center gap-2"

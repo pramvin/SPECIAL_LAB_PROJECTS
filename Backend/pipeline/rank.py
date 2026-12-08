@@ -16,6 +16,7 @@ import pandas as pd
 from app.dbcompat import column_names, connect, read_df
 from .bigmove import load_bundle
 from .bigmove import score as score_bigmove
+from .bigmove_esn import blend as blend_esn, load as load_esn
 
 DB_PATH = os.environ.get("PLANWISE_DB", os.path.join(os.path.dirname(__file__), "..", "planwise.db"))
 TOP_N = 20  # per horizon
@@ -70,8 +71,10 @@ def main() -> None:
     if bundle:
         close_wide = px.pivot(index="date", columns="ticker", values="close")
         volume_wide = px.pivot(index="date", columns="ticker", values="volume")
-        big = score_bigmove(bundle, close_wide, volume_wide)
-        print(f"big-move model loaded, scored {len(big)} tickers")
+        esn = load_esn()
+        big = blend_esn(score_bigmove(bundle, close_wide, volume_wide), close_wide, esn)
+        print(f"big-move model loaded, scored {len(big)} tickers"
+              + (" (ordered with the echo state network)" if esn is not None else ""))
     else:
         print("no big-move model (models/bigmove_model.joblib or sklearn missing): bigmove_p will be NULL")
 

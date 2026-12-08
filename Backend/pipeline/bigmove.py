@@ -58,3 +58,25 @@ def score(bundle, close, volume) -> dict[str, float]:
     if calibrator is not None:
         proba = calibrator.predict(proba)
     return {str(t): float(p) for t, p in zip(latest.index, proba)}
+
+
+def score_all(bundle, close, volume):
+    """Probability for every (date, ticker) the features cover: a Series indexed by (date, ticker).
+
+    Same model and calibration as `score`, for research code that needs past days too. Empty when unavailable.
+    """
+    import pandas as pd
+
+    if not bundle or close is None or volume is None or close.empty:
+        return pd.Series(dtype=float)
+    try:
+        X = build_features(close, volume.reindex(columns=close.columns))
+    except Exception:
+        return pd.Series(dtype=float)
+    X = X.reindex(columns=bundle.get("features") or FEATURES).dropna()
+    if X.empty:
+        return pd.Series(dtype=float)
+    proba = bundle["model"].predict_proba(X.to_numpy(dtype=float))[:, 1]
+    if bundle.get("calibrator") is not None:
+        proba = bundle["calibrator"].predict(proba)
+    return pd.Series(proba, index=X.index)

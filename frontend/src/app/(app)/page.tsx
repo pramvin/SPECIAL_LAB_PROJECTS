@@ -2,6 +2,7 @@ import { IdeasView } from "@/components/ideas/IdeasView";
 import {
   getDataStatus,
   getLatestNews,
+  getMarketRegime,
   getQuotes,
   getRecommendations,
   type Horizon,
@@ -13,10 +14,11 @@ import { getPortfolio } from "@/lib/wallet";
 const horizon: Horizon = "1w";
 
 export default async function IdeasPage() {
-  const [items, latestNews, dataStatus] = await Promise.all([
+  const [items, latestNews, dataStatus, marketRegime] = await Promise.all([
     getRecommendations(horizon),
     getLatestNews(10),
     getDataStatus(),
+    getMarketRegime(),
   ]);
   const quotes = await getQuotes((items ?? []).map((r) => r.ticker));
   const [portfolio, watchlist] = await Promise.all([
@@ -30,6 +32,7 @@ export default async function IdeasPage() {
       latestNews={latestNews}
       quotes={quotes}
       dataStatus={dataStatus}
+      marketRegime={marketRegime}
       portfolio={portfolio}
       watchlist={new Set((watchlist ?? []).map((w) => w.ticker))}
     />
