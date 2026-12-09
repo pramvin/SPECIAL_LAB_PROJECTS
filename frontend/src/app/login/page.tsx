@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
-import { LogoWordmark } from "@/components/brand/Logo";
+import { LogoMark } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { Field, TextInput } from "@/components/ui/Field";
 
@@ -28,9 +28,11 @@ export default function LoginPage() {
       if (!res.ok) {
         const body = await res.json().catch(() => null);
         setError(
-          typeof body?.detail === "string"
-            ? body.detail
-            : "Check your email and use a password of at least 8 characters.",
+          res.status >= 500
+            ? "Server unavailable. Please try again later."
+            : typeof body?.detail === "string"
+              ? body.detail
+              : "Check your email and use a password of at least 8 characters.",
         );
         return;
       }
@@ -44,73 +46,97 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface px-5 py-8">
-      <div className="flex w-full max-w-[420px] flex-col gap-6">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <LogoWordmark compact />
-          <h1 className="font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-[40px] sm:leading-[44px]">
-            {mode === "login" ? "Sign in" : "Create account"}
-          </h1>
-          <p className="max-w-sm font-body-md text-body-md text-on-surface-variant">
-            {mode === "login"
-              ? "Welcome back. Sign in to see your trade ideas and saved stocks."
-              : "Create a prototype account to personalize your trade ideas."}
-          </p>
-        </div>
+    <main className="flex min-h-screen flex-col justify-between bg-surface px-6 py-12">
+      <div className="flex flex-1 items-center justify-center">
+        <div className="flex w-full max-w-[420px] flex-col gap-8">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <LogoMark size={44} />
+            <div className="flex flex-col gap-2">
+              <h1 className="font-display text-display-lg text-on-surface">
+                {mode === "login" ? "Sign in" : "Create account"}
+              </h1>
+              <p className="font-body text-body-md text-on-surface-variant">
+                {mode === "login"
+                  ? "Continue to your PlanWise AI workspace and simulated portfolio."
+                  : "Start with a $1,000 simulated wallet. No real money or bank link required."}
+              </p>
+            </div>
+          </div>
 
-        <form onSubmit={submit} className="flex flex-col gap-4 rounded-[28px] bg-surface-container-lowest p-6">
-          <Field label="Email" htmlFor="email">
-            <TextInput
-              id="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </Field>
-          <Field
-            label="Password"
-            htmlFor="password"
-            hint={mode === "register" ? "At least 8 characters" : undefined}
-            error={error}
-          >
-            <TextInput
-              id="password"
-              type="password"
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </Field>
-          <Button type="submit" disabled={busy} className="w-full">
-            {mode === "login" ? "Sign in" : "Create account"}
-          </Button>
-          {mode === "login" && (
-            <Link
-              href="/forgot-password"
-              className="text-center font-body-sm text-body-sm text-tertiary-accent hover:underline"
+          <form onSubmit={submit} className="flex flex-col gap-5">
+            <Field label="Email" htmlFor="email">
+              <TextInput
+                id="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </Field>
+            <Field
+              label="Password"
+              htmlFor="password"
+              hint={mode === "register" ? "At least 8 characters" : undefined}
+              error={error}
             >
-              Forgot password?
-            </Link>
-          )}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setMode(mode === "login" ? "register" : "login");
-              setError("");
-            }}
-            className="w-full"
-          >
-            {mode === "login"
-              ? "New here? Create an account"
-              : "Have an account? Sign in"}
-          </Button>
-        </form>
+              <TextInput
+                id="password"
+                type="password"
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                placeholder={mode === "login" ? "Enter your password" : "At least 8 characters"}
+                required
+                minLength={8}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </Field>
+            <Button type="submit" disabled={busy} className="w-full">
+              {mode === "login" ? "Sign in" : "Create account"}
+            </Button>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              {mode === "login" ? (
+                <>
+                  <Link
+                    href="/forgot-password"
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode("register");
+                      setError("");
+                    }}
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    Create account
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("login");
+                    setError("");
+                  }}
+                  className="mx-auto font-label text-label-md text-primary hover:underline"
+                >
+                  Already have an account? Sign in
+                </button>
+              )}
+            </div>
+          </form>
+        </div>
       </div>
+      <footer className="pt-8 text-center">
+        <p className="font-body text-body-sm text-on-surface-variant">
+          PlanWise AI is a consumer finance prototype. No real money or brokerage
+          accounts are connected.
+        </p>
+      </footer>
     </main>
   );
 }

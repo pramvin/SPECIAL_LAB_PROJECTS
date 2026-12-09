@@ -19,7 +19,7 @@ export function RefreshButton({ className = "" }: { className?: string }) {
       disabled={pending}
       aria-label="Refresh all trade ideas data"
       title="Re-fetch recommendations, top news and news sentiment"
-      className={`inline-flex h-9 items-center justify-center gap-2 rounded-full bg-surface-container-low px-4 font-body-sm text-body-sm font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`inline-flex h-9 items-center justify-center gap-2 rounded-full bg-surface-section px-4 font-body text-body-sm font-medium text-on-surface transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
       <Icon
         name="refresh"

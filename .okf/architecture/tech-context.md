@@ -13,7 +13,9 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 
 # Cautions
 
-- **Never install torch/transformers** · a local LLM runs only through Ollama on the user's MacBook, and installing or downloading it needs the user's yes first (scikit-learn joblib models are fine)
+- Backend test dependencies are declared in `Backend/requirements.txt`: `httpx2` supplies Starlette TestClient and `PyYAML` parses workflow configuration tests. Use an isolated Python 3.14 environment installed from that file; assert `starlette.testclient.httpx.__name__ == "httpx2"` before running `python -m unittest discover -s tests` from `Backend/` so a legacy `httpx` fallback cannot hide compatibility gaps. Verified on Python 3.14.5 with `httpx2` 2.18.0 and PyYAML 6.0.4: all 327 tests and `pip check` pass, with legacy `httpx` absent.
+
+- **Never install torch/transformers or run LLM/deep models on the user's machine** (scikit-learn joblib models are fine)
 - `Backend/.env` is secret: never print its contents · **never guess a token character by character** (blocked as credential guessing)
 - `npm run dev` uses `next dev --webpack` (Next 16.3.8 rejects `--turbopack=false`)
 - Render free disk is wiped on sleep/redeploy, so the deployed backend needs `DATABASE_URL` (Neon) · Postgres path verified on 2026-11-17 against `postgres:17` in Docker and against Neon (register, login, reset password, logout) · not yet checked on Render itself · fill Neon with `DATABASE_URL=… python -m pipeline.migrate_to_postgres` (copies market tables from the local `planwise.db`, leaves users alone, safe to re-run) · `.env` has an unquoted `&` in `DATABASE_URL`, so do not `source` it: use `export DATABASE_URL="$(grep '^DATABASE_URL=' .env | cut -d= -f2-)"`

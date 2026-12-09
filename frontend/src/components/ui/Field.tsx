@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, SelectHTMLAttributes } from "react";
 
 const FIELD =
-  "h-12 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-tertiary-accent focus:outline-none focus:ring-4 focus:ring-tertiary-accent/15";
+  "h-12 w-full rounded-md border border-outline bg-surface px-4 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 export function Field({
   label,
@@ -19,22 +19,26 @@ export function Field({
   htmlFor?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <label
         htmlFor={htmlFor}
-        className="flex items-center justify-between font-body-sm text-body-sm font-medium text-on-surface-variant"
+        className="flex items-center justify-between font-label text-label-md text-on-surface"
       >
         <span>{label}</span>
-        {required && <span className="text-on-surface-variant">Required</span>}
+        {required && (
+          <span className="font-label text-label-sm text-on-surface-variant">
+            Required
+          </span>
+        )}
       </label>
       {children}
       {hint && !error && (
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           {hint}
         </span>
       )}
       {error && (
-        <span className="font-body-sm text-body-sm text-error">{error}</span>
+        <span className="font-body text-body-sm text-negative">{error}</span>
       )}
     </div>
   );
@@ -48,7 +52,7 @@ export function TextInput({
   return (
     <input
       aria-invalid={invalid || undefined}
-      className={`${FIELD} ${invalid ? "border-error focus:border-error focus:ring-error/15" : ""} ${className}`}
+      className={`${FIELD} ${invalid ? "border-negative focus:border-negative focus:ring-negative/20" : ""} ${className}`}
       {...rest}
     />
   );
@@ -63,7 +67,7 @@ export function SelectInput({
   return (
     <select
       aria-invalid={invalid || undefined}
-      className={`${FIELD} appearance-none pr-10 ${invalid ? "border-error" : ""} ${className}`}
+      className={`${FIELD} appearance-none pr-10 ${invalid ? "border-negative" : ""} ${className}`}
       {...rest}
     >
       {children}

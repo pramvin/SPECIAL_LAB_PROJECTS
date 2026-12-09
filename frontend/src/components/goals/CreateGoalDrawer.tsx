@@ -48,16 +48,16 @@ export function CreateGoalDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Create goal"
-        className={`scrollbar-quiet absolute right-0 top-0 flex h-full w-full max-w-md flex-col gap-space-md overflow-y-auto border-l border-surface-container-high bg-surface-container-lowest p-space-lg shadow-xl transition-transform duration-300 ${
+        className={`scrollbar-quiet absolute right-0 top-0 flex h-full w-full max-w-md flex-col gap-space-md overflow-y-auto border-l border-outline bg-surface p-space-lg shadow-xl transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex items-start justify-between gap-space-md">
           <div>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               New goal
             </span>
-            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+            <h2 className="font-headline text-headline-sm text-on-surface">
               Create a goal
             </h2>
           </div>
@@ -65,7 +65,7 @@ export function CreateGoalDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close create goal"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-section"
           >
             <Icon name="close" />
           </button>
@@ -119,7 +119,7 @@ export function CreateGoalDrawer({
         {invalid && (
           <div
             role="alert"
-            className="flex items-start gap-space-sm rounded-md bg-provenance-warning-bg p-space-sm font-body-sm text-body-sm text-provenance-warning-text"
+            className="flex items-start gap-space-sm rounded-md bg-provenance-warning-bg p-space-sm font-body text-body-sm text-provenance-warning-text"
           >
             <Icon name="error" className="mt-0.5 text-[18px]" />
             <span>
@@ -150,22 +150,22 @@ export function CreateGoalDrawer({
           </Field>
         </div>
 
-        <div className="flex flex-col gap-space-sm rounded-md bg-surface-container-low p-space-md">
+        <div className="flex flex-col gap-space-sm rounded-md bg-surface-section p-space-md">
           <div className="flex items-center justify-between">
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
+            <span className="font-body text-body-sm text-on-surface-variant">
               Projected Horizon
             </span>
-            <span className="font-title-md text-title-md tabular-nums text-on-surface">
+            <span className="font-title text-title-md tabular-nums text-on-surface">
               {horizon} Months
             </span>
           </div>
           <ProgressBar value={Math.min(100, horizon * 3)} size="sm" />
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
+          <span className="font-body text-body-sm text-on-surface-variant">
             Visual estimate only
           </span>
         </div>
 
-        <div className="flex items-start gap-space-sm rounded-md bg-provenance-ai-bg p-space-sm font-body-sm text-body-sm text-provenance-ai-text">
+        <div className="flex items-start gap-space-sm rounded-md bg-provenance-ai-bg p-space-sm font-body text-body-sm text-provenance-ai-text">
           <Icon name="info" className="mt-0.5 text-[18px]" />
           <span>
             Source of calculation disclosure: Timeline calculations rely on
@@ -174,7 +174,7 @@ export function CreateGoalDrawer({
           </span>
         </div>
 
-        <div className="mt-auto flex items-center justify-end gap-space-sm border-t border-surface-container-high pt-space-md">
+        <div className="mt-auto flex items-center justify-end gap-space-sm border-t border-outline pt-space-md">
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>

@@ -10,10 +10,15 @@ import {
 import { getWatchlist } from "@/lib/watchlist";
 import { getPortfolio } from "@/lib/wallet";
 
-// Only the 1 week view is open for now; 1 month and 3 months show "Coming soon" and cannot be picked.
-const horizon: Horizon = "1w";
+const VALID: Horizon[] = ["1w", "1m", "3m"];
 
-export default async function IdeasPage() {
+export default async function IdeasPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ h?: string }>;
+}) {
+  const { h } = await searchParams;
+  const horizon: Horizon = VALID.includes(h as Horizon) ? (h as Horizon) : "1w";
   const [items, latestNews, dataStatus, marketRegime] = await Promise.all([
     getRecommendations(horizon),
     getLatestNews(10),

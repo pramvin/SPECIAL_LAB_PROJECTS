@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding — PlanWise AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0071e3',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0077ed',
+        'primary-container': '#ecf0ff',
+        'on-primary-container': '#00458f',
+        'surface': '#ffffff',
+        'on-surface': '#1d1d1f',
+        'surface-section': '#f5f5f7',
+        'on-surface-variant': '#6e6e73',
+        'muted': '#86868b',
+        'outline': '#d2d2d7',
+        'positive': '#1d8f4e',
+        'positive-container': '#eaf7ef',
+        'on-positive-container': '#146c3a',
+        'negative': '#d70015',
+        'warning': '#fff1f0',
+        'on-warning': '#b42318',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col justify-between px-6 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Top Brand + Progress -->
+  <header class="w-full max-w-[600px] mx-auto flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-sm bg-on-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="7.5" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="2.5 2.5"></circle>
+            <path d="M5 12.5L8.5 9L11.2 11.2L15 6.8" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PlanWise AI</span>
+      </div>
+      <span id="step-label" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Question 1 of 5</span>
+    </div>
+
+    <div class="w-full h-1.5 rounded-full bg-surface-section overflow-hidden">
+      <div id="step-progress" class="h-full bg-primary rounded-full w-1/5 transition-all duration-surface-enter"></div>
+    </div>
+  </header>
+
+  <!-- Centered Single-Question Step -->
+  <main class="flex-1 flex items-center justify-center py-10">
+    <div class="w-full max-w-[600px] flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          What holding period fits how you like to follow stocks?
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          This sets the default ranking horizon on Trade ideas. You can switch anytime.
+        </p>
+      </div>
+
+      <!-- Large Option Buttons -->
+      <div class="flex flex-col gap-3" role="radiogroup" aria-label="Holding period">
+        <button type="button" class="option-btn w-full min-h-[64px] px-6 py-4 rounded-xl bg-primary-container border border-primary text-left flex items-center justify-between gap-4">
+          <div>
+            <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1 week</div>
+            <div class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Short-term S&amp;P 500 setups with tighter stop distances.</div>
+          </div>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Selected</span>
+        </button>
+
+        <button type="button" class="option-btn w-full min-h-[64px] px-6 py-4 rounded-xl bg-surface border border-outline hover:border-primary text-left flex items-center justify-between gap-4">
+          <div>
+            <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1 month</div>
+            <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Broader swing ideas with wider room for daily swings.</div>
+          </div>
+        </button>
+
+        <button type="button" disabled class="w-full min-h-[64px] px-6 py-4 rounded-xl bg-surface-section border border-outline text-left flex items-center justify-between gap-4 cursor-not-allowed">
+          <div>
+            <div class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">3 months</div>
+            <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Quarterly trend horizon.</div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Coming soon</span>
+        </button>
+      </div>
+
+      <!-- Back and Continue -->
+      <div class="flex items-center justify-between gap-4 pt-4 border-t border-outline">
+        <button type="button" class="min-h-[48px] px-6 rounded-full bg-surface-section text-on-surface font-label text-label-lg" data-design-text-token="label-lg">
+          Back
+        </button>
+        <button type="button" class="min-h-[48px] px-8 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+          Continue
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center">
+    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+      Simulated prototype · Your answers stay private and shape your Trade ideas ranking.
+    </p>
+  </footer>
+
+
+
+</body></html>

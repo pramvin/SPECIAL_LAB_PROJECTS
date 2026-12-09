@@ -3,9 +3,9 @@ import { Icon } from "./Icon";
 type Tone = "info" | "neutral" | "warning";
 
 const TONES: Record<Tone, string> = {
-  info: "bg-primary-fixed text-on-primary-fixed",
-  neutral: "bg-surface-container-low text-on-surface",
-  warning: "bg-provenance-warning-bg text-provenance-warning-text",
+  info: "bg-primary-container text-on-primary-container",
+  neutral: "bg-surface-section text-on-surface",
+  warning: "bg-warning text-on-warning",
 };
 
 export function NoticeBanner({
@@ -25,16 +25,16 @@ export function NoticeBanner({
 }) {
   return (
     <div
-      className={`flex flex-col gap-3 rounded-[20px] p-4 md:flex-row md:items-center md:justify-between md:p-5 ${TONES[tone]} ${className}`}
+      className={`flex flex-col gap-3 rounded-lg p-5 md:flex-row md:items-center md:justify-between md:p-6 ${TONES[tone]} ${className}`}
     >
       <div className="flex items-start gap-3">
         <Icon name={icon} className="mt-0.5 text-[20px] opacity-80" />
         <div className="flex flex-col gap-1">
           {title && (
-            <span className="font-title-md text-title-md">{title}</span>
+            <span className="font-title text-title-md">{title}</span>
           )}
           {children && (
-            <div className="max-w-3xl font-body-sm text-body-sm opacity-80">
+            <div className="max-w-3xl font-body text-body-sm opacity-90">
               {children}
             </div>
           )}

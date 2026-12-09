@@ -4,14 +4,12 @@ type Tone = "neutral" | "success" | "info" | "warning" | "danger";
 
 const TONES: Record<Tone, string> = {
   neutral:
-    "bg-surface-container-low text-on-surface-variant border-surface-container-high",
+    "bg-surface-section text-on-surface-variant border-outline",
   success:
-    "bg-provenance-input-bg text-provenance-input-text border-provenance-input-border",
-  info: "bg-provenance-ai-bg text-provenance-ai-text border-provenance-ai-border",
-  warning:
-    "bg-provenance-warning-bg text-provenance-warning-text border-provenance-warning-border",
-  danger:
-    "bg-provenance-warning-bg text-provenance-warning-text border-provenance-warning-border",
+    "bg-positive-container text-on-positive-container border-positive-container",
+  info: "bg-primary-container text-on-primary-container border-primary-container",
+  warning: "bg-warning text-on-warning border-warning",
+  danger: "bg-warning text-on-warning border-warning",
 };
 
 export function Badge({
@@ -27,9 +25,9 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-body-sm text-[12px] font-medium ${TONES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-label text-label-sm ${TONES[tone]} ${className}`}
     >
-      {icon && <Icon name={icon} className="text-[14px]" />}
+      {icon && <Icon name={icon} className="text-[13px]" />}
       {children}
     </span>
   );

@@ -5,8 +5,6 @@ import { useState } from "react";
 import { LogoWordmark } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { SectionLabel } from "@/components/ui/Card";
-import { LogoutButton } from "@/components/layout/LogoutButton";
 
 interface Option {
   value: string;
@@ -137,38 +135,32 @@ export function OnboardingForm() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[720px] flex-col gap-8 px-5 py-6 sm:px-8 sm:py-10">
-      <div className="flex items-center justify-between">
-        <LogoWordmark compact />
-        <LogoutButton />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
-          <span>
+    <main className="mx-auto flex min-h-screen w-full max-w-[600px] flex-col justify-between gap-8 px-5 py-10 sm:px-6">
+      <header className="flex flex-col gap-5">
+        <div className="flex items-center justify-between gap-4">
+          <LogoWordmark compact />
+          <span className="font-label text-label-md tabular-nums text-on-surface-variant">
             Question {step + 1} of {QUESTIONS.length}
           </span>
-          <span>{Math.round(((step + 1) / QUESTIONS.length) * 100)}%</span>
         </div>
         <ProgressBar
           value={((step + 1) / QUESTIONS.length) * 100}
           size="sm"
           label="Onboarding progress"
         />
-      </div>
+      </header>
 
-      <section className="flex flex-col gap-6 rounded-[28px] bg-surface-container-lowest p-6 sm:p-8">
+      <section className="flex flex-1 flex-col justify-center gap-8 py-6">
         <div className="flex flex-col gap-3">
-          <SectionLabel>Personalize your ideas</SectionLabel>
-          <h1 className="font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface sm:text-[40px] sm:leading-[44px]">
+          <h1 className="font-display text-display-lg-mobile text-balance text-on-surface sm:text-display-lg">
             {current.title}
           </h1>
-          <p className="max-w-xl font-body-md text-body-md text-on-surface-variant">
+          <p className="font-body text-body-lg text-pretty text-on-surface-variant">
             {current.help}
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex flex-col gap-3" role="radiogroup" aria-label={current.title}>
           {current.options.map((o) => {
             const on = answers[current.key]?.includes(o.value);
             return (
@@ -177,24 +169,30 @@ export function OnboardingForm() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => pick(current.key, o.value, current.multi)}
-                className={`flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left font-body-md text-body-md transition-colors ${
+                className={`flex min-h-[64px] w-full items-center justify-between gap-4 rounded-xl border px-6 py-4 text-left transition-colors ${
                   on
-                    ? "border-tertiary-accent bg-primary-fixed text-on-primary-fixed"
-                    : "border-surface-container-high bg-surface-container-lowest text-on-surface hover:border-outline-variant hover:bg-surface-container-low"
+                    ? "border-primary bg-primary-container"
+                    : "border-outline bg-surface hover:border-primary"
                 }`}
               >
-                <span>{o.label}</span>
-                {on && <span className="text-tertiary-accent">✓</span>}
+                <span className="font-title text-title-md text-on-surface">
+                  {o.label}
+                </span>
+                {on && (
+                  <span className="font-label text-label-sm text-on-primary-container">
+                    Selected
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
 
-        {error && <p className="font-body-sm text-body-sm text-error">{error}</p>}
+        {error && <p className="font-body text-body-sm text-negative">{error}</p>}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-container-high pt-6">
+        <div className="flex items-center justify-between gap-4 border-t border-outline pt-4">
           <Button
-            variant="ghost"
+            variant="secondary"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0 || busy}
           >
@@ -211,6 +209,13 @@ export function OnboardingForm() {
           </Button>
         </div>
       </section>
+
+      <footer className="text-center">
+        <p className="font-body text-body-sm text-on-surface-variant">
+          Simulated prototype · Your answers stay private and shape your Trade
+          ideas ranking.
+        </p>
+      </footer>
     </main>
   );
 }

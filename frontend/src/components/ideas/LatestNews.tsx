@@ -30,12 +30,12 @@ function Change({ item }: { item: LatestNewsData["items"][number] }) {
       title={item.price_date ? `Last close on ${item.price_date}` : "Last close"}
       className="flex flex-col items-end tabular-nums"
     >
-      <span className="font-body-md text-body-md font-semibold text-on-surface">
+      <span className="font-body text-body-md font-semibold text-on-surface">
         {usd(item.price)}
       </span>
       {item.change !== null && item.change_pct !== null && (
         <span
-          className={`font-body-sm text-body-sm ${up ? "text-green-700" : "text-error"}`}
+          className={`font-body text-body-sm ${up ? "text-on-positive-container" : "text-negative"}`}
         >
           {up ? "+" : "−"}
           {usd(Math.abs(item.change))} ({up ? "+" : "−"}
@@ -87,11 +87,11 @@ export function LatestNews({ initial }: { initial: LatestNewsData | null }) {
       />
 
       {data === null ? (
-        <p className="mt-6 font-body-md text-body-md text-error">
+        <p className="mt-6 font-body text-body-md text-negative">
           Could not load the latest news. Is the backend running?
         </p>
       ) : data.items.length === 0 ? (
-        <p className="mt-6 font-body-md text-body-md text-on-surface-variant">
+        <p className="mt-6 font-body text-body-md text-on-surface-variant">
           No headlines yet. They appear as soon as the news refresh finds some.
         </p>
       ) : (
@@ -102,10 +102,10 @@ export function LatestNews({ initial }: { initial: LatestNewsData | null }) {
               className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
             >
               <div className="flex min-w-0 flex-col gap-1">
-                <span className="font-title-md text-title-md text-on-surface">
+                <span className="font-title text-title-md text-on-surface">
                   {n.title}
                 </span>
-                <span className="flex flex-wrap items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+                <span className="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
                   <SentimentBadge sentiment={n.sentiment} />
                   {n.source} ·{" "}
                   <span suppressHydrationWarning>{timeAgo(n.published_at)}</span>
@@ -116,7 +116,7 @@ export function LatestNews({ initial }: { initial: LatestNewsData | null }) {
                 <Change item={n} />
                 <Link
                   href={`/stock/${encodeURIComponent(n.ticker)}?h=1w`}
-                  className="rounded-full border border-surface-container-high bg-white px-3 py-1.5 font-label-code text-label-code font-semibold text-on-surface hover:bg-surface-container-low"
+                  className="rounded-full border border-outline bg-surface px-3 py-1.5 font-label-code text-label-code font-semibold text-on-surface hover:bg-surface-section"
                 >
                   {n.ticker}
                 </Link>
@@ -127,7 +127,7 @@ export function LatestNews({ initial }: { initial: LatestNewsData | null }) {
                     rel="noopener noreferrer"
                     aria-label={`Open this headline at ${n.source} in a new tab`}
                     title={`Open at ${n.source}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-surface-container-high bg-white px-3 py-1.5 font-body-sm text-body-sm font-semibold text-on-surface hover:bg-surface-container-low"
+                    className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface px-3 py-1.5 font-body text-body-sm font-semibold text-on-surface hover:bg-surface-section"
                   >
                     Source
                     <Icon name="open_in_new" className="text-[14px]" />
@@ -140,7 +140,7 @@ export function LatestNews({ initial }: { initial: LatestNewsData | null }) {
       )}
 
       {failed && data !== null && (
-        <p className="mt-4 font-body-sm text-body-sm text-error">
+        <p className="mt-4 font-body text-body-sm text-negative">
           Could not refresh the news just now. Showing the last headlines.
         </p>
       )}

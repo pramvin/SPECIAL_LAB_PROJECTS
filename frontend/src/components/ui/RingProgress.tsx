@@ -29,7 +29,7 @@ export function RingProgress({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#e8e8ed"
+          stroke="#d2d2d7"
           strokeWidth={stroke}
         />
         <circle
@@ -45,7 +45,7 @@ export function RingProgress({
         />
       </svg>
       {showLabel && (
-        <span className="absolute font-title-md text-title-md font-semibold text-on-surface">
+        <span className="absolute font-title text-title-md font-semibold text-on-surface">
           {Math.round(clamped)}%
         </span>
       )}

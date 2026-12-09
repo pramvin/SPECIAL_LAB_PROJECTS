@@ -20,7 +20,7 @@ export function GoalTargetPanel() {
       />
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-title-md text-title-md text-on-surface">
+          <span className="font-title text-title-md text-on-surface">
             {GOAL_TARGET_SUMMARY.label}
           </span>
           <span className="font-metric-md text-metric-md tabular-nums text-on-surface">
@@ -28,16 +28,16 @@ export function GoalTargetPanel() {
           </span>
         </div>
         <ProgressBar value={pct} size="md" label="Down payment goal progress" />
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           Funded: {formatCurrency(GOAL_TARGET_SUMMARY.funded)} ({pct.toFixed(0)}%)
           · Target {formatShortMonthYear(GOAL_TARGET_SUMMARY.targetDate)}
         </span>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           Portfolio impact
         </span>
-        <div className="rounded-xl bg-surface-container-low p-3">
+        <div className="rounded-xl bg-surface-section p-3">
           <LineChart
             height={110}
             target={GOAL_TARGET_SUMMARY.target}
@@ -56,7 +56,7 @@ export function GoalTargetPanel() {
             ]}
           />
         </div>
-        <span className="font-body-sm text-body-sm text-on-surface-variant">
+        <span className="font-body text-body-sm text-on-surface-variant">
           Blue = reallocated ($1,050/mo) · dashed = baseline
         </span>
       </div>

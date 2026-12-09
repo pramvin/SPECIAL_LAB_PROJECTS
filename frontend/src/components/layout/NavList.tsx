@@ -15,7 +15,7 @@ export function NavList({ variant }: { variant: "sidebar" | "bottom" | "top" }) 
     return (
       <nav
         aria-label="Primary"
-        className="flex h-full items-stretch justify-around px-2"
+        className="flex h-full items-stretch justify-around px-1"
       >
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);
@@ -24,12 +24,12 @@ export function NavList({ variant }: { variant: "sidebar" | "bottom" | "top" }) 
               key={item.id}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 font-body-sm text-[11px] font-medium transition-colors ${
-                active ? "text-tertiary-accent" : "text-on-surface-variant"
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-2 font-label text-label-sm transition-colors duration-[120ms] ${
+                active ? "text-primary" : "text-on-surface-variant"
               }`}
             >
               <Icon name={item.icon} filled={active} className="text-[22px]" />
-              <span>{item.shortLabel}</span>
+              <span className="max-w-full truncate">{item.shortLabel}</span>
             </Link>
           );
         })}
@@ -39,7 +39,7 @@ export function NavList({ variant }: { variant: "sidebar" | "bottom" | "top" }) 
 
   if (variant === "top") {
     return (
-      <nav aria-label="Primary" className="flex items-center gap-1">
+      <nav aria-label="Primary" className="flex items-center gap-0.5">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);
           return (
@@ -47,10 +47,10 @@ export function NavList({ variant }: { variant: "sidebar" | "bottom" | "top" }) 
               key={item.id}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`rounded-full px-4 py-2 font-body-sm text-body-sm font-medium transition-colors ${
+              className={`shrink-0 rounded-full px-3 py-2 font-label text-label-md transition-colors duration-[120ms] ${
                 active
-                  ? "bg-surface-container-low text-on-surface"
-                  : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+                  ? "bg-surface-section text-on-surface"
+                  : "text-on-surface-variant hover:bg-surface-section/60 hover:text-on-surface"
               }`}
             >
               {item.label}
@@ -70,10 +70,10 @@ export function NavList({ variant }: { variant: "sidebar" | "bottom" | "top" }) 
             key={item.id}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-xl px-4 py-3 font-body-md text-body-md transition-colors ${
+            className={`flex items-center gap-3 rounded-md px-4 py-3 font-label text-label-md transition-colors ${
               active
-                ? "bg-primary-container font-medium text-on-primary"
-                : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                ? "bg-primary-container text-on-primary-container"
+                : "text-on-surface-variant hover:bg-surface-section hover:text-on-surface"
             }`}
           >
             <Icon name={item.icon} filled={active} />
