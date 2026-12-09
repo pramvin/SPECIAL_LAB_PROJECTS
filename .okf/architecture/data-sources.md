@@ -3,13 +3,13 @@ type: Data Sources
 title: Data sources
 description: Prices and news currently in use, plus sources that are deferred or not used
 tags: [architecture, data]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-07T16:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 | Source | Status | Notes |
 |---|---|---|
 | yfinance prices | in use (decided 2026-11-01: free, no paid feed) | daily closes only, **not real-time and not a 15-min feed** · UI says so · 2 years · the S&P 500 list comes from Wikipedia (no API key) and is stored in the DB · simulated position entry/close fetches the latest daily bar on demand |
-| SEC EDGAR 8-K filings | in use for the GEPA experiment only, as its tool 5 (2026-12-07), local SQLite table `sec_filings`, never on Neon | free, no key · `Backend/pipeline/sec_filings.py` · 13,508 filings for all 503 stocks, 2024-12-02 to 2026-12-04 (about 11,800 inside the case window), median 23 per stock · each row has the exact acceptance time (UTC) and item codes (2.02 results, 5.02 officers, 8.01 other event) · list only, no text yet · company-filed events, not media news or rumors · News Corp's two share classes file near-daily 8.01 notices (510 rows each) · data.sec.gov accepts a generic client name, www.sec.gov refuses it (403), so the ticker to CIK table comes from Wikipedia · SEC asks for contact details in the client name; none was given without asking the user |
+| SEC EDGAR 8-K filings | built for the GEPA experiment, which was deleted 2026-12-09, so nothing reads it now; local SQLite table `sec_filings`, never on Neon | free, no key · `Backend/pipeline/sec_filings.py` · 13,508 filings for all 503 stocks, 2024-12-02 to 2026-12-04 (about 11,800 inside the case window), median 23 per stock · each row has the exact acceptance time (UTC) and item codes (2.02 results, 5.02 officers, 8.01 other event) · list only, no text yet · company-filed events, not media news or rumors · News Corp's two share classes file near-daily 8.01 notices (510 rows each) · data.sec.gov accepts a generic client name, www.sec.gov refuses it (403), so the ticker to CIK table comes from Wikipedia · SEC asks for contact details in the client name; none was given without asking the user |
 | Yahoo SPY daily closes (`/api/market-regime`) | in use (2026-12-07) | live fetch of 2 years via yfinance, cached 6 hours, nothing stored in the DB · feeds only the calm / volatile badge ([Market mood](/experiments/market-regime.md)) |
 | Yahoo quotes (`/api/quotes`) | in use, unofficial | latest 1-min bar via yfinance, cached 60 s · UI labels it "delayed, usually about 15 minutes" and shows the real quote time · the 15-min figure is Yahoo's usual delay, **not verified by us** |
 | TradingView | link only | the ticker opens tradingview.com (their own live data) · see [TradingView chart link](/decisions/tradingview-chart-link.md) |

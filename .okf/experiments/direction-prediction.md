@@ -3,7 +3,7 @@ type: Experiment Results
 title: Direction prediction (retired)
 description: Every up/down test on news, chart and indicators; none beat "always up" or the shuffled control, so the user retired it on 2026-11-06
 tags: [evaluation, decision]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T09:55:27Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 # Decision
@@ -23,7 +23,7 @@ Predicting whether a stock goes up or down is **retired** (user, 2026-11-06). Th
 | Zero-shot scorers, 1-day spread 2019-01 to 2020-08 | dictionary +22 bps (t 3.0), two neural news scorers +38 bps (t 3.2 and 4.5); gross, crash window |
 | Earnings table, 6,137 events on 311 stocks, 2021-2026, test 2026 (2026-12-07, a friend's file): chart + indicators + EPS, 35 engineered features, post-announcement surprise, only big moves | accuracy 50 to 57% vs always-up 55.7%, AUC 0.49 to 0.56; none passed its locked rule |
 
-# News score x big-move group (2026-11-06, CPU, `Backend/experiments/newsxbigmove.py`)
+# News score x big-move group (2026-11-06, CPU; script deleted 2026-12-09)
 
 Idea: inside stocks the big-move model ranks in the day's top 20%, does the news score pick the direction? Big-move model retrained before 2019 (pre-test AUC 0.687), SVM (tf-idf, paper style) trained on the dictionary sign, 331 stocks, test 2019-01 to 2020-08, cost 40 bps per pair, pass rule fixed before the run. **Passed 0 of 4.**
 
@@ -35,7 +35,7 @@ Idea: inside stocks the big-move model ranks in the day's top 20%, does the news
 
 A real-looking gross 1-day hint beats shuffling, but daily spreads are noisy (277 days, about 3 names per side), so net t stays far below 2. Crash window, survivors only.
 
-# RSI and MACD fixed rules (2026-11-06, CPU, `Backend/experiments/indicator_experts.py`)
+# RSI and MACD fixed rules (2026-11-06, CPU; script deleted 2026-12-09)
 
 RSI(14) below 30 / above 70 and MACD(12,26,9) crosses, no training, decision window 2023-01 to 2026-10, cost 40 bps per pair, 4 cells at p < 0.0125. **Passed 0 of 4**: gross +3.0 / +2.1 bps (RSI 1 / 5 day) and −2.4 / −5.1 (MACD), net −37 to −45. Descriptive 2017–22: RSI gross +9.7 / +24 bps, still negative after cost. Price audit: 503 current S&P 500 tickers, 34 dropped (over 5% missing), 8 stock-days with a move over 50% removed, 1,999 flat-price stock-days removed (almost all AMCR); survivors only.
 

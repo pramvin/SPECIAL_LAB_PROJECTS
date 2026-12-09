@@ -3,12 +3,12 @@ type: Experiment Results
 title: Model experiment results
 description: Numbers from the two runs behind the big-move badge (single runs, no CI); older tests of retired models were removed
 tags: [evaluation]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-30T09:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 Only the two experiments that still matter are kept. Every up/down test is in [Direction prediction](/experiments/direction-prediction.md).
 
-# A: Probability model, chart + news (2026-11-02, `Backend/experiments/prob_model.py`)
+# A: Probability model, chart + news (2026-11-02; script deleted 2026-12-09)
 
 331 stocks (Benzinga tickers with Yahoo prices, survivors only), 780,360 stock-days, 386,130 headlines scored by a news model · features: 10 chart indicators (1/5/20/60-day return, 5/20-day volatility, distance from 50-day average, RSI, MACD, volume vs 20-day average) + 7 news features (headline count today and 5 days, mean news score today and 5 days, dictionary score, share negative/positive), all relative to the day's median stock · targets: beat1/beat5 = return above that day's median over 1/5 days from the next close · big5 = |5-day return − day median| in the day's top 20% (base 20%) · logistic / gradient boosting / small NN (32,16; 15 epochs, not fully converged), train 2011–16, calibrate on 2017 (isotonic), test 2018–mid 2020 (219,775 rows)
 

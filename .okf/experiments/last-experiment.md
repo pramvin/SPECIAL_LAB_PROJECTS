@@ -3,10 +3,10 @@ type: Experiment Results
 title: Last experiment (simple models and exit methods)
 description: "Time-split logistic, boosting and meta models plus ATR, Chandelier, Bollinger and momentum exits, all failed on 2023-2026"
 tags: [evaluation, decision]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T10:07:51Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T14:07:19Z }
 ---
 
-Run 2026-12-08 from community advice the user sent, announced by the user as the **last experiment**. Data: Yahoo OHLCV 2015 to 2026-12-07, current members buyable only after joining (delisted stocks missing). Walk-forward by year, 19 change-only features, buy the next open, hold at most 10 days, 5 stocks, 0.1% per side. Pass rules written before the run. The script is not in the repo.
+Run 2026-12-08 from community advice the user sent, announced by the user as the **last experiment** at the time (the user later asked for the [buy-signal pipeline](/experiments/buy-signal-pipeline.md)). Data: Yahoo OHLCV 2015 to 2026-12-07, current members buyable only after joining (delisted stocks missing). Walk-forward by year, 19 change-only features, buy the next open, hold at most 10 days, 5 stocks, 0.1% per side. Pass rules written before the run. The script is not in the repo.
 
 # Models (label: up after the hold), choose on 2019-2022, judge on 2023-2026
 

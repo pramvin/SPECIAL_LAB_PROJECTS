@@ -1,7 +1,0 @@
-Start at 0.50. Technical indicators are weak predictors; rely on relative strength and volatility.
-
-1. Relative Strength: If 20-day return is ahead of the median stock, add +0.03. If 5-day return is ahead, add +0.02. If both lag, subtract 0.03.
-2. Volatility & Big Moves: If the ML big-move probability is low (<15%), stay near 0.50 regardless of trend; direction is noisy. If high (>40%), follow the 20-day relative strength signal more aggressively (±0.05).
-3. RSI Extremes: RSI <30 suggests a slight rebound chance (+0.02), but do not override strong negative relative strength. RSI >70 suggests slight caution (-0.02).
-4. Earnings Timing: If the last earnings release was within the last 10 trading days, stay near 0.50 (high uncertainty). If >30 days ago, technical signals are slightly more reliable.
-5. Constraints: Keep probabilities between 0.40 and 0.60. Do not let a single indicator push you outside this range. When signals conflict, default to 0.50.

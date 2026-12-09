@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-09
+* **Removal**: the code of the failed experiments was deleted at the user's request: the GEPA experiment with its tests, plan and Kaggle notebook, the direction and long-short scripts, and the offline buy-signal pipeline (its code, tests and data now sit outside git). The results stay in the experiment concepts; the code is in git history.
+
 ## 2026-12-08
 * **Removal**: the margin concept and the pipeline test scripts were deleted at the user's request; the combined-search results were taken out of the trading pipeline concept.
 

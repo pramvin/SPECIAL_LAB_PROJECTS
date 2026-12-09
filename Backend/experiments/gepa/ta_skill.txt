@@ -1,8 +1,0 @@
-Technical analysis checklist (textbook rules, not proven on this data). Start at 0.50.
-1. Trend: price above the 50-day average and the 10-day EMA, and 20- and 60-day returns ahead of the median stock: +0.05. The opposite: -0.05.
-2. MACD histogram above zero: +0.02. Below zero: -0.02.
-3. RSI above 70 or price above the upper Bollinger band: stretched, -0.03. RSI below 30 or price below the lower band: rebound, +0.03.
-4. Volume above 1.5x its average backs the latest 5-day move: 0.02 in that direction. Below 0.7x: trust the trend less.
-5. Close to the 61-day high in an uptrend: +0.02.
-6. Stock holding up while the median stock falls: +0.02.
-7. Signals disagree: stay near 0.50. Stay between 0.35 and 0.65.

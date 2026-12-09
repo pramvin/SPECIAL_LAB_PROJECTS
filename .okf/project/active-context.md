@@ -3,7 +3,7 @@ type: Active Context
 title: Current focus
 description: Open problems, pending user decisions, and next steps (the most frequently updated file)
 tags: [active]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T10:07:51Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 **Focus:** direction (up/down) prediction is **retired** (user, 2026-11-06): no test beat "always up" or the shuffled control, see [Direction prediction](/experiments/direction-prediction.md). The app may claim only the **big-move chance** badge (chart-only, AUC 0.674 on 2023–2026) and stock matching, not "predicts up/down". **New front end (user, 2026-11-24), merged into the local `main` and polished on local branch `feat/click-analysis-polish`, nothing pushed:** the home page is ML only and 1 week only (1 month and 3 months show "Coming soon"; Top 5 per horizon, 3 newest headlines with sentiment pills, Buy/Sell, plus a Latest news box that refreshes Yahoo headlines on demand); opening a stock (1 week) starts three LLM analysts (chart, news, social) in parallel, stored in `stock_analysis` · the 12-agent review, quick review and hourly review job are deleted · see [AI agent review](/architecture/agent-review.md). Also pending: the 2-hour news refresh on GitHub (see Waiting on the user).
@@ -12,7 +12,7 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T10:07:51Z }
 
 **Usual swing box** (user, 2026-12-07): the 1-week stock page shows how far the stock normally moves each way in 5 trading days (a range, not a target or direction) · committed on `feat/risk-tools`, not pushed · see [Trading pipeline](/experiments/trading-pipeline.md).
 
-**Buy signal, bet size and sell signal are dropped** (user, 2026-12-08): pipeline steps 3, 5 and 7 all failed, the 10% sell line was removed from Paper Trading, and the test scripts are not in the repo. Do not start more signal, sizing or exit tests unless asked. The old momentum forward record is still written in [Top 5 tests](/experiments/top5-tests.md) · results: [Trading pipeline](/experiments/trading-pipeline.md), [Last experiment](/experiments/last-experiment.md).
+**Buy-signal research** (user, 2026-12-09: results not good, dropped): the offline pipeline failed 0 of 9; its code, tests and 1.8 GB of data left the repo (kept outside git in `~/Desktop/planwise-research-archive/`, data licences forbid publishing) · see [Buy-signal pipeline](/experiments/buy-signal-pipeline.md) and [Data integrity](/experiments/data-integrity.md). The earlier app pipeline steps 3, 5 and 7 (buy signal, bet size, sell signal) stay dropped from the app; the old momentum forward record is still in [Top 5 tests](/experiments/top5-tests.md).
 
 **Hourly news routine** (2026-11-21, user): a macOS LaunchAgent runs `pipeline.collect_hourly` every hour against Neon (headlines, local sentiment, price reaction after each headline, earnings calendar, intraday volume of the curated stocks, shadow Top 5) · no AI step since 2026-11-24 · not committed or pushed (user said no) · runs only while the Mac is awake · see [Hourly news routine](/architecture/news-routine.md).
 
@@ -22,7 +22,7 @@ The idea card no longer shows Stop, Target or Position (removed for every stock,
 
 # Git status
 
-- The app's risk tools, the GEPA experiment, the Kaggle removal and these notes are committed on local branch `feat/risk-tools` (2026-12-08), not pushed · left uncommitted on purpose: `STEP3_SIGNAL.md`, `ADRIAN.md`, `.agents/`, `kaggle_upload/gepa_bundle.part_*`
+- The app's risk tools (market mood, swing range, echo state network) and these notes are on local branch `feat/risk-tools`, pushed with an open pull request to `main` (2026-12-09) · the code of the failed experiments (GEPA, buy-signal pipeline, direction scripts) is deleted there and stays in git history (GEPA: commit `2f70851`) · left uncommitted on purpose: `STEP3_SIGNAL.md`, `ADRIAN.md`, `.agents/`
 - origin/`main` = `7c87543` (PR #19) · the local `main` already holds the click analysis (three branches merged: `feat/click-analysis-engine`, `feat/live-news-api`, `feat/click-analysis-frontend`) and the follow-up work (backup LLM, gauge, disabled tabs, StockTwits text fix) is on local branch `feat/click-analysis-polish` · nothing pushed · worktrees `~/Desktop/planwise-wt/{a,b,c}` still exist for the three branches (can be removed) · Render deploys `main` automatically · Neon Postgres is live for data, Render still lacks `DATABASE_URL`
 - Render deploys `main` automatically. The first deploy after merging #13 and #15 failed (2026-11-22): the merge dropped `idempotency` from the imports in `app/main.py`, so the app crashed at startup with a `NameError`; #18 fixed it and the live service was not checked (the Render dashboard needs the user's login) · Neon Postgres is live for data, Render still lacks `DATABASE_URL`
 - Ask before committing or pushing (rule in `AGENTS.md`)
@@ -71,7 +71,7 @@ Still to do: OpenCode left a silent `except` in `load_bundle` in `pipeline/bigmo
 5. Numeric confirmation layer: [Verification layer](/project/verification-layer.md)
 6. Matching: replace the guessed ATR volatility in `app/matching.py` with `bigmove_p` (the only validated signal, 1-week only)? The user was asked and has not answered "do it" or "not yet"
 7. Schedule `pipeline.ingest` + `pipeline.rank` against Neon daily? Done once by hand on 2026-11-21 (user OK): Neon prices to 2026-11-20, ranking as of 2026-11-20 replaced all recommendations (old rows backed up in the session scratchpad only). They are not in the hourly job and `rank` replaces every recommendation on each run, so the shadow tracker stops logging after 4 days unless they are run daily
-8. GEPA experiment ([results](/experiments/gepa.md)): on big moves the learned lessons only match the big-move tool alone · on direction they are a coin flip (test AUC 0.494, 2026-12-08) · a take-or-skip test on chart buy signals is running in the Kaggle editor session (started 2026-12-08): read its result before the session ends
+9. Research data ([Data integrity](/experiments/data-integrity.md)): get delisted prices after March 2018 (Sharadar email, an EODHD or Norgate trial, or label results as biased)
 
 # Next
 

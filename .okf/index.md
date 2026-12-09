@@ -46,5 +46,7 @@ okf_version: "0.2"
 * [Chart features](/experiments/chart-features.md) - ROCKET and echo state network tests; the network now feeds the big-move chance
 * [Trading pipeline](/experiments/trading-pipeline.md) - No buy signal or bet size passes; only the weekly swing range is in the app
 * [Top 5 tests](/experiments/top5-tests.md) - The app's Top 5 vs SPY, longer holding, and a tuned momentum recipe that fails on older years
+* [Buy-signal pipeline](/experiments/buy-signal-pipeline.md) - Offline rule vs ML comparison (0 of 9 passed); dropped, code moved out of the repo on 2026-12-09
+* [Data integrity](/experiments/data-integrity.md) - Member list is good; WIKI fills delisted prices up to March 2018 only; provider layer and registry
 * [Last experiment](/experiments/last-experiment.md) - Time-split models and four exit styles, all failed
-* [GEPA experiment](/experiments/gepa.md) - LLM learns lessons from outcomes; result, limits, how to rerun
+* [GEPA experiment](/experiments/gepa.md) - LLM learns lessons from outcomes; results and limits (code deleted 2026-12-09)

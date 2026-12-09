@@ -108,4 +108,3 @@ it never guesses labels.
 
 Set `LLM_URL` and `LLM_TOKEN` in `Backend/.env`, then
 `.venv/bin/python -m pipeline.llm [--limit N]` (display-only, logged in `llm_analysis`).
-The GEPA experiment uses local Ollama instead (`specs/gepa-experiment/PLAN.md`).

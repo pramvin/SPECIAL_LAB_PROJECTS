@@ -3,7 +3,7 @@ type: Progress
 title: Stage and task status
 description: Status of the 8 pipeline stages and the tasks still open
 tags: [status]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T10:07:51Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 Status: ✅ Done · 🟡 Built, unvalidated · ⬜ Todo · ⏸ Deferred (user brings it back) · ❌ Dropped
@@ -47,6 +47,7 @@ Status: ✅ Done · 🟡 Built, unvalidated · ⬜ Todo · ⏸ Deferred (user br
 | T22 | Big-move chance: an echo state network improves which stock gets which of the old model's percentages (+0.021 AUC on 2025-2026; the over-stated top numbers are fixed) · tests pass, local DB re-ranked and served by the API (2026-12-07) · committed on `feat/risk-tools` · Neon re-rank ⬜, push ⬜ | 🟡 · [Chart features](/experiments/chart-features.md) |
 | T23 | Usual swing box (5 trading days, each side crossed about 2 weeks in 10) on the 1-week stock page: `app/swing_range.py` + 4 tests, `SwingRange.tsx` · seen working in the browser on the local DB, frontend build passes (2026-12-07) · committed on `feat/risk-tools`, not pushed | 🟡 · [Trading pipeline](/experiments/trading-pipeline.md) |
 | T17 | Wallet + trading DB: `wallet.py` / `trading.py`, startup schema, endpoints, tests, docs | 🟡 due Friday |
-| T20 | GEPA self-improving chart analyst, offline experiment: big moves: the learned agent matches the big-move tool alone, not better; direction: a coin flip on 300 test cases ([results](/experiments/gepa.md)) | 🟡 Proposal |
+| T20 | GEPA self-improving chart analyst (offline): big moves only match the big-move tool, direction and the buy-signal filter are coin flips · code deleted 2026-12-09 ([results](/experiments/gepa.md)) | ❌ Dropped |
+| T24 | Buy-signal research pipeline (offline): all 9 methods failed and the diagnostics found no model better than equal weight · code and data moved out of the repo 2026-12-09 | ❌ Dropped · [Buy-signal pipeline](/experiments/buy-signal-pipeline.md) |
 
 Experiment results: [Results](/experiments/results.md)

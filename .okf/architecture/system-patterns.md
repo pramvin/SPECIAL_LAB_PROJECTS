@@ -3,14 +3,14 @@ type: Architecture
 title: System patterns
 description: The 8-step pipeline structure and the patterns used in the code
 tags: [architecture, pipeline]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-06T11:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 sources:
   - id: spec
     resource: PIPELINE_SPEC.md
     title: PIPELINE_SPEC.md (full spec, do not load the whole file unless necessary)
 ---
 
-**Structure:** FastAPI + SQLite (single module) · Next.js · the click analysis calls a remote LLM API over HTTPS; the GEPA experiment calls a local Ollama[^spec]
+**Structure:** FastAPI + SQLite (single module) · Next.js · the click analysis calls a remote LLM API over HTTPS[^spec]
 
 **Flow:** trigger(1) → scrape(2) → source check(3) → news sentiment(4, local ML, display-only) → LLM(5) → risk/size(6) → trade idea UI(7) → backtest(8) · status of each step: [Progress](/project/progress.md)
 

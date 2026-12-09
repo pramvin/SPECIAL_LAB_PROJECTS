@@ -1,20 +1,20 @@
 ---
 type: Experiment
 title: GEPA self-improving chart analyst
-description: "Offline test: can an LLM learn lessons from real outcomes? Big moves: only matches the big-move tool. Direction: a coin flip (test AUC 0.494)"
+description: "Offline test: can an LLM learn lessons from real outcomes? Big moves: only matches the big-move tool. Direction and buy-signal filter: coin flips (test AUC 0.494, 0.482)"
 tags: [experiment, gepa, llm]
-status: draft
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-08T07:28:31Z }
+status: deprecated
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 # Setup
 
-- Plan and pass rule: `specs/gepa-experiment/PLAN.md` · code: `Backend/experiments/gepa/` · **Proposal**, not in the app, nothing committed
+- **Dropped (user, 2026-12-09): the code, tests, plan and Kaggle notebook were deleted; they are in git history (commit `2f70851`).** The results below stay as a record · it was never in the app
 - Task P: chance the stock's gap vs the median stock is in the day's top 20%
 - The LLM reads 5 tools: chart + indicators, the big-move model (trained 2017–2021, so all cases are out of sample), median-stock comparison, market backdrop, SEC 8-K filings known before the entry open
-- GEPA learns only a "lessons" text (`learn.py`); held-out arms: A0 no lessons, A1 learned, C3 constant, C4 big-move tool alone
+- GEPA learns only a "lessons" text; held-out arms: A0 no lessons, A1 learned, C3 constant, C4 big-move tool alone
 
-# Latest result (2026-12-07, Qwen3.8-27B on Kaggle)
+# Big moves (task P), 2026-12-07, Qwen3.8-27B on Kaggle
 
 Real class share in training (`--no-balance`), 150 validation cases, budget 600, 100 test cases (19 big moves):
 
@@ -37,9 +37,9 @@ Real class share in training (`--no-balance`), 150 validation cases, budget 600,
 
 Will the stock beat the median stock over the next 5 trading days? Offline only (user, 2026-12-07); the app makes no direction claim.
 
-- Same model; 600 calls, 150 validation cases, started from `Backend/experiments/gepa/ta_skill.txt` (a technical analysis checklist, written before the run)
+- Same model; 600 calls, 150 validation cases, started from a technical analysis checklist (written before the run)
 - Validation: checklist 0.748, learned texts 0.749, 0.749, 0.7503; a constant 0.50 scores 0.750
-- Test, 300 cases (150 yes), learned text `Backend/experiments/gepa/ta_learned_d.txt` (relative strength first, answers in 0.40 to 0.60):
+- Test, 300 cases (150 yes), learned text (relative strength first, answers in 0.40 to 0.60):
 
 | Arm | AUC | Brier |
 |---|---|---|
@@ -50,22 +50,29 @@ Will the stock beat the median stock over the next 5 trading days? Offline only 
 - Limits: one run, one seed; 300 cases cannot rule out a very small edge. Only the learned text was tested (user: skip the other arms)
 - The test ran after learning, from the lesson text copied off the first run's screen (that run's own test was lost to Kaggle's idle shutdown)
 
-# Take or skip a buy signal (running, 2026-12-08)
+# Take or skip a buy signal (2026-12-08): not passed
 
-The user chose this (a filter on three signals) after rejecting the first trading question (is the next resistance reached before the next support?: no entry signal, distances alone predicted). No result yet.
+Chosen by the user after rejecting the first trading question (next resistance before next support?: no entry signal, distances alone predicted).
 
-- Signals (`find_setups` in `Backend/experiments/gepa/chart.py`, thresholds are our own): bounce at support, breakout with 1.5x volume, first pullback to the 20-day average. Buy next open, stop under the level, target 2x the risk, 10 days
-- The model also reads Tool 6 (support/resistance with turn counts, trend, candles, moving averages, stochastic, ADX), as text only
-- Signals: train 3,824 (3,091 bounces), val 1,787, test 2,062; 600 of them are tested. Train: target first 24%, average +0.28% a trade after 0.2% cost, about the same as buying at random
-- "Take" = the third with the highest probability. **Pass rule, fixed before the run:** that third beats all signals AND beats the third picked by a logistic regression on the same numbers, both 95% week-bootstrap intervals above 0
-- Limit: with 600 trades only a gain of about 0.7% a trade or more can show
-- Starts from `ta_chart_skill.txt`; budget 450, 150 validation. Running in the Kaggle **editor session** since 2026-12-08 (user's call: the saved Version #6 sat in the queue for 2 h and was cancelled). No persistence: read the result on screen (cell 5) before the session ends; the learned lessons print before the test
+- Signals (thresholds are our own): bounce at support, breakout with 1.5x volume, first pullback to the 20-day average. Buy next open, stop under the level, target 2x the risk, 10 days
+- The model also read Tool 6 (support/resistance, trend, candles, moving averages, stochastic, ADX), as text only. Train signals 3,824 (3,091 bounces)
+- "Take" = the third with the highest probability. **Pass rule, fixed before the run:** it beats all signals AND the third picked by a logistic regression on the same numbers, both 95% week-bootstrap intervals above 0
+- Learning (budget 450): **nothing beat the starting checklist** (validation 0.852, then 0.847, 0.840), so the test judged that checklist
+- Saved replies checked (2026-12-09, all 600 matched to cases): the model used only 8 distinct values (0.18 or 0.22 in 468). The checklist applied in code (vague rules given our own thresholds) scores AUC 0.444, so following it exactly would not have helped. Correlation model vs code 0.63. Some of 8 read replies misstate the numbers
 
-# Rerun notes
+Test, 600 signals (153 reached the target):
 
-- Kaggle: `kaggle_upload/gepa_kaggle.ipynb` + private dataset `gepa-bundle` · use Save Version > Save & Run All, even if it queues for over an hour (interactive sessions were lost twice: network, then idle shutdown) · 5 h on T4 x2, task P output is in version 1, the direction test in version 4 (`gepa_result.zip`, neither downloaded) · `learn.py --test-only --seed-file` tests a given lesson text without learning (about 2 h for 300 cases)
-- The lesson writer must have thinking off (Qwen3.8-27B spent all tokens thinking and returned nothing); the notebook writes the current `learn.py` over the older one in the bundle
-- The big-move model needs `scikit-learn==1.9.1` · `gepa` is not in the venv (tests use `GEPA_SRC`)
+| Arm | AUC | Brier | Best third, per trade |
+|---|---|---|---|
+| LLM + checklist | 0.482 (95% 0.419 to 0.544) | 0.194 | -0.62% |
+| Logistic regression, no LLM | 0.609 | 0.186 | +0.30% |
+| Constant | 0.500 | 0.190 | all signals -0.34% |
+
+- LLM third minus all: -0.28% (-1.08 to +0.41). Minus the regression's third: -0.92% (-1.91 to +0.18). **Not passed**
+- LLM AUC minus regression AUC -0.127 (-0.208 to -0.044): the LLM ranks worse than the formula
+- Not tested: whether the regression's +0.30% beats taking everything. Do not claim it makes money
+- Limits: one run, one seed; returns after 0.2% cost
+
 
 # Side findings (exploratory, not tests)
 

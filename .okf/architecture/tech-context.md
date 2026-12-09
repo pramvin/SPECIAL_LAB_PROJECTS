@@ -3,12 +3,12 @@ type: Tech Context
 title: Tech stack and cautions
 description: Stack, ports, and tooling cautions (commands live in runbooks)
 tags: [tech]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-07T12:45:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-09T05:00:00Z }
 ---
 
 - **Frontend:** Next.js **v16** (breaking changes: read `frontend/node_modules/next/dist/docs/` before writing code) + React + TS · port 3000 (use `-p 3001` if it clashes with another project)
 - **Backend:** Python 3.14, FastAPI, uvicorn, yfinance, pandas, lxml, requests · port 8000 · SQLite `Backend/planwise.db` (git-ignored) locally, Postgres (Neon) when `DATABASE_URL` is set · `Backend/app/dbcompat.py` picks the engine (`PLANWISE_DB` always forces SQLite) · write SQL in the portable subset (`?`, `ON CONFLICT`, `RETURNING id`)
-- **AI:** click-analysis LLM = remote OpenAI-compatible API (`AGENT_LLM_*` in `.env`, [AI agent review](/architecture/agent-review.md)) · the older stage-5 `pipeline/llm.py` still expects an Ollama-style gateway at `LLM_URL` (nothing in the repo serves it any more) · the GEPA experiment calls a local Ollama (`qwen3:8b`) on the user's MacBook ([GEPA experiment](/experiments/gepa.md)) · news sentiment and the big-move model are scikit-learn files that run locally ([News sentiment](/architecture/news-sentiment.md))
+- **AI:** click-analysis LLM = remote OpenAI-compatible API (`AGENT_LLM_*` in `.env`, [AI agent review](/architecture/agent-review.md)) · the older stage-5 `pipeline/llm.py` still expects an Ollama-style gateway at `LLM_URL` (nothing in the repo serves it any more) · news sentiment and the big-move model are scikit-learn files that run locally ([News sentiment](/architecture/news-sentiment.md))
 - Data: [Data sources](/architecture/data-sources.md) · commands: [Daily refresh](/runbooks/daily-refresh.md)
 
 # Cautions

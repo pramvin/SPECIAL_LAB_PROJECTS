@@ -9,7 +9,7 @@ with a transparent scoring rule, and uses AI to read the news and explain each i
 ## Scope (locked decisions)
 
 - S&P 500 only, **long only**, holding periods `1w`, `1m`, `3m`
-- The sentiment model runs locally. The old single-call LLM needs `LLM_URL` / `LLM_TOKEN`; the GEPA experiment runs `qwen3:8b` through local Ollama
+- The sentiment model runs locally. The old single-call LLM needs `LLM_URL` / `LLM_TOKEN`
 - No X/Twitter or influencer data. News comes from Yahoo Finance (yfinance)
 - The AI only **explains**. It never changes the score, entry, stop or target
 - Web UI is in English
