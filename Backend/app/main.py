@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from . import analysis_api, idempotency, matching
 from .dbcompat import IntegrityError, column_names, connect, table_names
 from .seed import NEWS_SOURCE, SEED
+from .session_tokens import hash_session_token, migrate_session_tokens
 from .watchlist import build_router as build_watchlist_router
 from .wallet import build_router as build_wallet_router, ensure_wallet
 from .trading import build_router as build_trading_router
@@ -40,7 +41,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (
-  token TEXT PRIMARY KEY,
+  token_hash TEXT PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id),
   expires_at INTEGER NOT NULL
 );
@@ -123,6 +124,7 @@ def db():
 
 with db() as _c:
     _c.executescript(SCHEMA)
+    migrate_session_tokens(_c)
     idempotency.init_schema(_c)
     _rec_cols = column_names(_c, "recommendations")
     if "as_of" not in _rec_cols:
@@ -220,8 +222,8 @@ def record_login_failure(conn: sqlite3.Connection, email: str, ip_address: str) 
 def start_session(conn: sqlite3.Connection, response: Response, user_id: int) -> None:
     token = secrets.token_urlsafe(32)
     conn.execute(
-        "INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)",
-        (token, user_id, int(time.time()) + SESSION_TTL),
+        "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
+        (hash_session_token(token), user_id, int(time.time()) + SESSION_TTL),
     )
     secure_default = "1" if os.environ.get("APP_ENV", "development").lower() == "production" else "0"
     secure_cookie = os.environ.get("COOKIE_SECURE", secure_default).strip().lower() in {"1", "true", "yes"}
@@ -236,8 +238,8 @@ def current_user(conn: sqlite3.Connection, token: str | None) -> sqlite3.Row:
     if token:
         row = conn.execute(
             "SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id "
-            "WHERE s.token = ? AND s.expires_at > ?",
-            (token, int(time.time())),
+            "WHERE s.token_hash = ? AND s.expires_at > ?",
+            (hash_session_token(token), int(time.time())),
         ).fetchone()
     if row is None:
         raise HTTPException(401, "Not signed in")
@@ -421,9 +423,10 @@ def security_events(session: str | None = Cookie(default=None)):
 @app.post("/api/auth/logout")
 def logout(response: Response, session: str | None = Cookie(default=None)):
     if session:
+        token_hash = hash_session_token(session)
         with db() as conn:
-            row = conn.execute("SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?", (session,)).fetchone()
-            conn.execute("DELETE FROM sessions WHERE token = ?", (session,))
+            row = conn.execute("SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?", (token_hash,)).fetchone()
+            conn.execute("DELETE FROM sessions WHERE token_hash = ?", (token_hash,))
             if row:
                 record_auth_event(conn, row["email"], "logout", user_id=row["id"])
     response.delete_cookie("session", path="/")

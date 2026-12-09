@@ -3,7 +3,7 @@ type: Runbook
 title: Run app and refresh data
 description: Start the backend/frontend and run the pipeline steps in order
 tags: [ops]
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-22T02:00:00Z }
+generated: { by: codex/gpt-6, at: 2026-12-04T12:44:25Z }
 ---
 
 ```bash
@@ -14,6 +14,8 @@ cd frontend && npm run dev                                         # port 3000 Â
 That backend command reads the local `planwise.db`. To serve what the hourly job and the pipeline write to Neon, use the `backend-neon` config in `.claude/launch.json`, or run from `Backend/`: `.venv/bin/python -c "from agents import config; config.load_env(); import uvicorn; uvicorn.run('app.main:app', port=8000)"` Â· it also writes accounts, wallet, trades and watchlist to Neon.
 
 Run from `Backend/` in this order:
+
+Market automation: `.github/workflows/refresh-market.yml` runs `pipeline.ingest` then `pipeline.rank` weekdays at 23:30 UTC, with manual dispatch and serialized runs. It requires the repository secret `DATABASE_URL`, rejects missing/blank/non-PostgreSQL values before setup, and clears `PLANWISE_DB` to prevent SQLite overrides. The workflow is local only; it has not run on GitHub. GitHub scheduling starts after publication on the default branch. The separate news workflow remains responsible for news and sentiment.
 
 ```bash
 .venv/bin/python -m pipeline.ingest   # prices ~90 s

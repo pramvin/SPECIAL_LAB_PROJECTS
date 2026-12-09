@@ -1,0 +1,40 @@
+name: Refresh market
+
+on:
+  schedule:
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-market
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Backend
+        shell: bash
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PLANWISE_DB: ""
+    steps:
+      # Before checkout/setup/install: never fall back to a local SQLite DB.
+      - name: Require PostgreSQL database
+        working-directory: .
+        run: |
+          python -c 'import os, re, sys; valid = re.fullmatch(r"postgres(?:ql)?://\S+", os.environ.get("DATABASE_URL", "")); sys.exit(0 if valid else "::error::DATABASE_URL must be a PostgreSQL repository secret.")'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.ingest
+      - run: python -m pipeline.rank
