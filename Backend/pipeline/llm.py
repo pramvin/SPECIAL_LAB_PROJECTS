@@ -1,7 +1,6 @@
-"""Pipeline step 5 (AI): structured impact analysis of recent headlines per ticker, by an LLM on Kaggle.
+"""Pipeline step 5 (AI): structured impact analysis of recent headlines per ticker, by an LLM.
 
-The model is NOT run locally. LLM_URL and LLM_TOKEN (Backend/.env or environment) point at the Kaggle
-notebook `experiments/kaggle_gateways.ipynb` (Ollama behind a Cloudflare tunnel); the URL changes every restart.
+LLM_URL and LLM_TOKEN (Backend/.env or environment) point at an Ollama-style gateway.
 Output is display-only. It never changes the score, entry, stop or target.
 Input today is every non-noise headline of the last 7 days; stages 3 and 4 (source tier, event/rumor)
 are not built yet, so credibility is NOT filtered here. Every call is logged in `llm_analysis`.
@@ -135,7 +134,7 @@ def main() -> None:
     load_env()
     url, token = os.environ.get("LLM_URL"), os.environ.get("LLM_TOKEN")
     if not url or not token:
-        raise SystemExit("Set LLM_URL and LLM_TOKEN in Backend/.env (printed by the Kaggle notebook)")
+        raise SystemExit("Set LLM_URL and LLM_TOKEN in Backend/.env ")
     requests.get(f"{url.rstrip('/')}/health", timeout=30).raise_for_status()
 
     conn = connect(DB_PATH)

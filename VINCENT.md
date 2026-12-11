@@ -71,9 +71,8 @@ implemented in `Backend/pipeline/news.py`.
   `recommendations.news` (the card's News list).
 
 **3. Sentiment (separate)**
-- `pipeline/analyze.py` calls Laya on Kaggle (`LAYA_URL` / `LAYA_TOKEN` in
-  `Backend/.env`) and writes `news_scores`
-  (`sentiment`, probabilities, `kind`, `p_filler`, `scored_at`).
+- `pipeline/sentiment.py` runs a local ML model and writes `news_scores`
+  (`sentiment`, probabilities, `scored_at`).
 - Labels are display-only and unvalidated. No labels are invented locally.
 
 **4. Read path**
@@ -138,10 +137,6 @@ There are several filters, not just “mentions the company”.
 **E. Card selection** (`news.py:125`)
 - `recommendations.news` gets the first `PER_STOCK = 3` non-noise headlines
   in feed order.
-
-**F. Filler demotion** (`Backend/pipeline/analyze.py:22,62-74`)
-- After Laya scoring, headlines with `p_filler >= 0.8` are demoted below
-  others; the card still keeps 3.
 
 **G. API selection** (`GET /api/news-sentiment`)
 - Reads `rule_noise = 0`, orders by `published_at DESC`, limit 3.
@@ -307,7 +302,7 @@ The full data path is described in the **Google News integration** section above
   .venv/bin/python -m pipeline.news
   ```
 
-- Sentiment scores require the existing Kaggle Laya/LLM gateway:
+- Sentiment scores come from the local ML model:
 
   ```bash
   cd Backend

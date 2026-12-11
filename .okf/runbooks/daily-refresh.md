@@ -21,7 +21,7 @@ Market automation: `.github/workflows/refresh-market.yml` runs `pipeline.ingest`
 .venv/bin/python -m pipeline.ingest   # prices ~90 s
 .venv/bin/python -m pipeline.rank     # replaces ALL recommendations
 .venv/bin/python -m pipeline.news     # --all = 503 tickers ~9 min
-.venv/bin/python -m pipeline.sentiment # local ML labels, no Kaggle ([News sentiment](/architecture/news-sentiment.md))
+.venv/bin/python -m pipeline.sentiment # local ML labels ([News sentiment](/architecture/news-sentiment.md))
 .venv/bin/python -m pipeline.llm      # ~9 s per ticker: needs LLM_URL/LLM_TOKEN
 ```
 

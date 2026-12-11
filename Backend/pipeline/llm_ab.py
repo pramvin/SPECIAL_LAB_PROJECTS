@@ -4,10 +4,10 @@ Each arm changes ONE thing against A; same prompt and model, temperature 0.
   anon    replace the company name / ticker with [COMPANY] (big gap vs A = the model leans on what it knows about the firm)
   think   turn qwen3 reasoning mode on (slower; needs a gateway built from the current notebook)
 
-The old `filter` arm is gone: it dropped headlines from Laya's `filler` class, and Laya and `news_scores.kind`
-no longer exist. Results go to experiments/ab_<arm>.json, NOT to `llm_analysis`, so the cards are untouched. The A
+The old `filter` arm is gone: it dropped headlines tagged `filler`, and `news_scores.kind`
+no longer exists. Results go to experiments/ab_<arm>.json, NOT to `llm_analysis`, so the cards are untouched. The A
 result is reused from experiments/ab_result.json (the first A run) when it exists, so a new arm costs one pass, not two.
-Needs LLM_URL / LLM_TOKEN (Kaggle) unless --dry-run. Without gold labels this shows how much an arm differs from A,
+Needs LLM_URL / LLM_TOKEN unless --dry-run. Without gold labels this shows how much an arm differs from A,
 not which one is right.
 
 Run from Backend/:  .venv/bin/python -m pipeline.llm_ab --arm anon|think [--limit N] [--dry-run]

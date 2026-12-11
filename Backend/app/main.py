@@ -19,9 +19,10 @@ from fastapi import Request
 from fastapi import Cookie, FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from . import analysis_api, idempotency, matching
+from . import analysis_api, idempotency, market_regime, matching
 from .dbcompat import IntegrityError, column_names, connect, table_names
 from .seed import NEWS_SOURCE, SEED
+from .swing_range import build_router as build_swing_router
 from .session_tokens import hash_session_token, migrate_session_tokens
 from .watchlist import build_router as build_watchlist_router
 from .wallet import build_router as build_wallet_router, ensure_wallet
@@ -823,9 +824,11 @@ def ticker_prices(ticker: str, days: int = 60, session: str | None = Cookie(defa
 
 
 app.include_router(build_watchlist_router(db, current_user))
+app.include_router(build_swing_router(db, current_user))
 app.include_router(build_wallet_router(db, current_user))
 app.include_router(build_trading_router(db, current_user))
 app.include_router(analysis_api.router)
+app.include_router(market_regime.router)
 
 @app.get("/api/news-sentiment")
 def news_sentiment(tickers: str, limit: int = 3):

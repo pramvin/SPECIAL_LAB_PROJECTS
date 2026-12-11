@@ -49,6 +49,15 @@ export interface DataStatus {
   recommendations_generated_at: string | null;
 }
 
+export interface MarketRegime {
+  label: "calm" | "volatile";
+  /** Annualised 20-day volatility of SPY (0.28 = 28%). */
+  vol20: number;
+  typical: number;
+  as_of: string;
+  source: string;
+}
+
 export interface LatestNewsItem {
   ticker: string;
   name: string;
@@ -82,6 +91,18 @@ export interface Prices {
   price: number | null;
   change: number | null;
   change_pct: number | null;
+}
+
+/** How far the stock usually moves each way in the next few trading days. */
+export interface SwingRange {
+  ticker: string;
+  as_of: string;
+  days: number;
+  weeks: number;
+  down_pct: number;
+  up_pct: number;
+  low: number;
+  high: number;
 }
 
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
@@ -132,6 +153,18 @@ export async function getPrices(
   return backendGet<Prices>(
     `/api/prices/${encodeURIComponent(ticker)}?days=${days}`,
   );
+}
+
+/** Usual swing range; null when there is not enough price history. */
+export async function getSwingRange(ticker: string): Promise<SwingRange | null> {
+  return backendGet<SwingRange>(
+    `/api/swing-range/${encodeURIComponent(ticker)}`,
+  );
+}
+
+/** Calm or volatile market label (null if the backend cannot get market data). */
+export async function getMarketRegime(): Promise<MarketRegime | null> {
+  return backendGet<MarketRegime>("/api/market-regime");
 }
 
 /** Latest data-refresh times reported by the backend (null if unavailable). */

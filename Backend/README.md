@@ -91,8 +91,8 @@ Yahoo Finance only returns recent headlines, so the archive only grows if this r
 
 ## News sentiment (local ML model)
 
-`models/news_sentiment_model.joblib` is trained on Kaggle
-(`experiments/news_sentiment_train.py`) and copied here. It scores headlines with
+`models/news_sentiment_model.joblib` was trained with
+`experiments/news_sentiment_train.py` and copied here. It scores headlines with
 tf-idf + LinearSVC and writes to the same `news_scores` table.
 
 ```bash
@@ -104,9 +104,7 @@ tf-idf + LinearSVC and writes to the same `news_scores` table.
 If the model file or scikit-learn is missing, the command says so and exits;
 it never guesses labels.
 
-## Kaggle gateway (LLM)
+## LLM (old single call)
 
-1. Import `experiments/kaggle_gateways.ipynb` into Kaggle (GPU T4 x2, Internet On). Run cell 1, cell 2, then cell 3 and leave cell 3 running.
-2. Cell 3 prints `LLM_URL` and `LLM_TOKEN` (it may also print unused extra lines). Replace the old values in `Backend/.env`.
-3. `.venv/bin/python -m pipeline.llm [--limit N]` (LLM analysis, display-only, logged in `llm_analysis`).
-4. Stop the Kaggle session when finished. Re-running cell 3 after an interrupt stops the old servers first.
+Set `LLM_URL` and `LLM_TOKEN` in `Backend/.env`, then
+`.venv/bin/python -m pipeline.llm [--limit N]` (display-only, logged in `llm_analysis`).

@@ -1,6 +1,6 @@
 """Chart features for the big-move model.
 
-Pure pandas. The SAME file is used to train on Kaggle (paste it into a cell) and to score in
+Pure pandas. The SAME file is used to train (experiments/bigmove_train.py) and to score in
 pipeline/rank.py, so training and serving cannot drift apart.
 
 Input: wide DataFrames (index = trading date, columns = ticker) of adjusted close and volume.

@@ -30,8 +30,8 @@ export function formatPercent(
   options: { decimals?: number; sign?: boolean } = {},
 ): string {
   const { decimals = 1, sign = false } = options;
-  const formatted = `${value.toFixed(decimals)}%`;
-  if (sign) return `${value >= 0 ? "+" : "-"}${value.toFixed(decimals)}%`;
+  const formatted = `${Math.abs(value).toFixed(decimals)}%`;
+  if (sign) return `${value >= 0 ? "+" : "-"}${formatted}`;
   return value < 0 ? `-${formatted}` : formatted;
 }
 
